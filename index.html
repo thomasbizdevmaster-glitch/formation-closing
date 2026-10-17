@@ -274,6 +274,23 @@ body{font-family:'Inter',sans-serif;background:var(--noir);color:var(--ivoire);-
 .aex{background:var(--or-bg);border:1px solid var(--or-border);border-radius:6px;padding:12px 16px;margin-top:12px}
 .aexl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--or);margin-bottom:6px;font-weight:600}
 .aext{font-size:13px;color:var(--ivoire);line-height:1.75;font-style:italic}
+/* COACHINGS TTSM */
+.replay-card{display:flex;align-items:center;gap:12px;background:var(--noir-mid);border:1px solid var(--or-border);border-left:3px solid var(--or);border-radius:6px;padding:12px 16px;margin-bottom:16px;text-decoration:none;transition:border-color 0.2s,background 0.2s;cursor:pointer}
+.replay-card:hover{background:rgba(201,168,76,0.06);border-color:var(--or)}
+.replay-icon{width:36px;height:36px;border-radius:50%;background:var(--or-bg);border:1px solid var(--or-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.replay-icon svg{width:16px;height:16px;fill:var(--or)}
+.replay-info{flex:1}
+.replay-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--or);font-weight:600;margin-bottom:3px}
+.replay-title{font-size:13px;color:var(--ivoire);line-height:1.4}
+.replay-meta{font-size:11px;color:var(--gris-light);margin-top:2px}
+.session-sep{border:none;border-top:1px solid var(--or-border);margin:24px 0 20px;opacity:0.4}
+.session-tag{display:inline-block;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-bottom:10px;font-weight:600;background:var(--or-bg);color:var(--or);border:1px solid var(--or-border)}
+.jdr-card{background:var(--noir-mid);border:1px solid #252525;border-radius:6px;padding:14px 16px;margin:10px 0}
+.jdr-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gris-light);margin-bottom:6px;font-weight:600}
+.jdr-text{font-size:13px;color:rgba(245,240,232,0.7);line-height:1.7}
+.err-card{background:rgba(168,52,31,0.06);border:1px solid rgba(168,52,31,0.2);border-left:3px solid #A8341F;border-radius:6px;padding:14px 16px;margin:12px 0}
+.err-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#D4654F;margin-bottom:6px;font-weight:600}
+.err-text{font-size:13px;color:rgba(245,240,232,0.7);line-height:1.7}
 </style>
 </head>
 <body>
@@ -558,6 +575,113 @@ var MODS_EXTRA = {
   chs: [
     {n:'01',tc:'g',tag:'A venir',t:"Debriefs d'appels annotes",i:"Ce module va accueillir des appels reels consideres comme de bons closes, decortiques phase par phase : structure de l'appel, posture socratique (en lien avec Ne coupez jamais la poire en deux, disponible en PDF dans Structure de l'Appel), et traitement des objections quand il y en a eu.\n\nPour chaque appel envoye, l'annotation suit la meme grille : ou se situe chaque phase de l'appel, quelles questions socratiques sont posees et ce qu'elles revelent, et comment chaque objection est traitee si le prospect en souleve.\n\nEnvoie la transcription texte de l'appel (export Fathom ou equivalent) pour que l'annotation soit construite dessus — le contenu video lui-meme n'est pas necessaire pour cette partie.",pts:[],ex:null,gold:null}
   ]
+},
+14: {
+  cat:'Terrain',
+  title:"Coachings <span class='ag'>TTSM</span>",
+  desc:"12 coachings collectifs du challenge TikTok Shop, organisés par thématique. Chaque coaching contient le replay Fathom, l'analyse des points clés, les erreurs corrigées en jeu de rôle, et les techniques à retenir.",
+  chs:[
+
+// ── CHAPITRE 1 : POSTURE & ÉTAT D'ESPRIT ────────────────────────────
+{n:'01',tc:'g',tag:"Posture & Mindset",t:"Préparation au challenge et état d'esprit du closer",
+i:"<a href='https://fathom.video/calls/807977887' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay Fathom</span><span class='replay-title'>Coaching du 03/09 — Préparation au challenge et mindset</span><span class='replay-meta'>Coaching théorique · Pas de jeu de rôle</span></span></a>\n\nDernier coaching avant le lancement du challenge TTSM. Thomas prépare les 14 closers à un volume massif d'appels (budget pub de 100 000 €, prospects de tous niveaux de qualification).",
+pts:[
+{c:'g',b:"Les 4 niveaux de compétence",t:" : incompétence inconsciente → incompétence consciente → compétence consciente → compétence inconsciente (le « flow »). Le challenge est un accélérateur : il condense en quelques jours l'expérience de plusieurs mois de closing evergreen."},
+{c:'g',b:"La posture du médecin",t:" : adopter un détachement professionnel face aux objections. Le closer n'est pas là pour convaincre — il est là pour diagnostiquer si la solution convient au prospect. Cette posture évite de se laisser emporter par les émotions de l'appel."},
+{c:'g',b:"Préparation physique et mentale",t:" : Thomas compare le closing à un sport de haut niveau. Avant les appels : se tenir droit (posture de leadership), utiliser la cohérence cardiaque, éviter les repas lourds qui détournent l'énergie mentale. Se détacher du résultat — le véritable objectif est d'aider le prospect."},
+{c:'g',b:"Le follow-up comme compétence",t:" : un prospect n'est pas closé tant que le paiement n'est pas reçu. L'anecdote d'Aziz illustre comment un prospect peut se rétracter après un « oui » verbal. Sécuriser un premier paiement d'engagement, puis planifier un appel de suivi pour les modalités — ne jamais créer de friction en demandant les détails du plan de paiement avant la signature."},
+{c:'g',b:"Le closing comme passerelle",t:" : le rôle de closer donne accès aux formations des infopreneurs, développe un réseau, et ouvre la voie vers le management, le coaching ou le lancement de sa propre offre."}
+],
+ex:{l:"Erreur corrigée — Aziz",t:"Aziz avait créé une friction inutile en demandant au prospect de définir son plan de paiement avant de signer. La bonne pratique : sécuriser un premier paiement d'engagement, puis planifier un appel de suivi pour finaliser les modalités du contrat."},
+gold:{l:"Concept clé",t:"« Se détacher du résultat de la vente. Le véritable objectif est d'aider le prospect. »"}
+},
+
+// ── CHAPITRE 2 : RAPPORT & CADRAGE ──────────────────────────────────
+{n:'02',tc:'g',tag:"Rapport & Cadrage",t:"Établir le rapport et cadrer l'appel",
+i:"Deux coachings couvrent cette thématique — le rapport comme condition préalable au challenge, et l'interruption du schéma pour créer une connexion authentique.\n\n<a href='https://fathom.video/calls/797706552' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay 1</span><span class='replay-title'>Coaching du 26/08 matin — Établir le rapport avant de challenger</span><span class='replay-meta'>Jeu de rôle : Issam vs Yacine M. (salarié en conflit de valeurs)</span></span></a>\n\n<a href='https://fathom.video/calls/800893325' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay 2</span><span class='replay-title'>Coaching du 28/08 — Interrompre le schéma et connexion authentique</span><span class='replay-meta'>Jeu de rôle : Aziz vs Thomas (manager Sephora, 10 ans)</span></span></a>",
+pts:[
+{c:'g',b:"Le rapport précède le challenge",t:" : une approche trop froide et protocolaire empêche le prospect de s'ouvrir, même avec une bonne questionologie. Le closer doit d'abord créer une connexion humaine avant d'entrer dans les questions profondes. Issam avait une questionologie solide mais une posture trop froide — le cadrage « pour X ou Y raisons » était trop vague."},
+{c:'g',b:"L'interruption du schéma",t:" : le prospect a déjà vécu des appels commerciaux. Établir une connexion authentique dès les premières minutes désactive ses mécanismes de défense et ouvre un vrai échange. Ne pas verbaliser la douleur à la place du prospect."},
+{c:'g',b:"La responsabilisation par la quantification",t:" : demander « Depuis combien de temps vivez-vous cette situation ? » puis « Qu'avez-vous fait pour la résoudre ? » — cette séquence fait prendre conscience au prospect de sa propre inaction sans le culpabiliser."},
+{c:'g',b:"Challenger avec posture",t:" : utiliser une demande d'autorisation (« Est-ce que je peux vous poser une question directe ? ») avant de confronter les priorités du prospect (ex. : salaire vs valeurs). Transformer les échecs passés en arguments : « Qu'auriez-vous pu faire différemment ? » révèle des lacunes que l'offre peut combler."},
+{c:'g',b:"La question de motivation",t:" : « Pourquoi pas 6 ou 7 ? » (sur une échelle de motivation) force le prospect à renforcer lui-même son engagement envers son score élevé. Utiliser aussi la reformulation miroir — un ou deux mots suffisent (« Comme un fou ? »)."}
+],
+ex:{l:"Erreurs corrigées",t:"Issam : cadrage trop vague, posture froide malgré une bonne questionologie, n'a pas challengé la croyance limitante du prospect sur l'unicité de son salaire de 3 500 €.\n\nAziz : a verbalisé la douleur du prospect au lieu de le laisser le faire. A manqué des signaux précoces (« liberté géographique ») qui auraient révélé la motivation profonde plus tôt. Remarque mal placée qui a créé une gêne."},
+gold:{l:"Concept clé",t:"« Les décisions sont prises sur la base de l'émotion et justifiées par la raison. »"}
+},
+
+// ── CHAPITRE 3 : DISCOVERY ──────────────────────────────────────────
+{n:'03',tc:'g',tag:"Discovery",t:"Creuser la douleur émotionnelle — posture socratique et destination émotionnelle",
+i:"La thématique la plus couverte des coachings — et pour cause : la discovery représente 80 % de l'appel. Quatre sessions y sont consacrées, chacune sous un angle différent.\n\n<a href='https://fathom.video/calls/795961281' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay 1</span><span class='replay-title'>Coaching du 24/08 — Posture socratique et responsabilisation</span><span class='replay-meta'>Jeu de rôle : Bilal vs Sofiane (policier, complément retraite)</span></span></a>\n\n<a href='https://fathom.video/calls/799382274' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay 2</span><span class='replay-title'>Coaching du 27/08 soir — Conversation vs interrogatoire</span><span class='replay-meta'>Jeu de rôle : Mansour vs Sam (salarié photovoltaïque, veut la Hijra)</span></span></a>\n\n<a href='https://fathom.video/calls/800893325' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay 3</span><span class='replay-title'>Coaching du 28/08 — Laisser le prospect verbaliser</span><span class='replay-meta'>Jeu de rôle : Aziz vs Thomas (manager Sephora)</span></span></a>\n\n<a href='https://fathom.video/calls/809568319' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay 4</span><span class='replay-title'>Coaching du 04/09 soir — Destination émotionnelle et future pacing</span><span class='replay-meta'>Jeux de rôle : Sam Cha puis Yacine vs même prospect</span></span></a>",
+pts:[
+{c:'g',b:"Creuser au-delà de la surface",t:" : « Je veux plus d'argent » ne crée aucune urgence. « Ne pas avoir vu son enfant grandir depuis trois ans » est une douleur qui rend le coût de l'inaction percutant. L'objectif de la découverte n'est pas de cocher des cases — c'est de recueillir des données suffisamment émotionnelles."},
+{c:'g',b:"La posture socratique",t:" : reprendre les mots exacts du prospect avec un ton interrogatif (« Frustré ? »). Ce miroir signale une écoute attentive et l'incite à approfondir. Ne jamais verbaliser la douleur à la place du prospect — c'est une erreur fréquente des débutants."},
+{c:'g',b:"Conversation vs interrogatoire",t:" : un script rigide donne l'impression d'un interrogatoire. Le script est un guide, pas un questionnaire. Mansour a supposé la douleur du prospect au lieu de la creuser — son approche mécanique a donné l'impression d'un interrogatoire."},
+{c:'g',b:"Le coût de l'inaction chiffré",t:" : le cerveau humain est deux fois plus sensible à la perte qu'au gain (Kahneman). Chiffrer ce que le prospect perd (« Vous avez perdu 60 000 € sur les 3 dernières années ») rend le prix de la solution dérisoire. La technique des 365 jours : « Qu'avez-vous fait depuis 365 jours ? » rend l'inaction passée concrète."},
+{c:'g',b:"La « destination émotionnelle »",t:" : aller au-delà de « 3 000 €/mois » pour découvrir ce que ce chiffre signifie vraiment — la Hijra, étudier le deen, « juste vivre » sans stress. L'écart entre le future pacing (visualiser le succès) et le coût de l'inaction (visualiser l'échec) crée un levier puissant."},
+{c:'g',b:"L'ancrage identitaire",t:" : projeter le prospect dans l'identité qu'il souhaite (« Je vois en vous un père de famille qui en a marre de... ») crée une dissonance cognitive qui motive l'action. Poser des questions de projection hypothétiques pour faire prendre conscience du coût de l'inaction."}
+],
+ex:{l:"Erreurs corrigées",t:"Mansour (27/08) : approche mécanique, a supposé la douleur au lieu de la creuser.\n\nAziz (28/08) : a verbalisé la douleur du prospect, a manqué des signaux précoces.\n\nSam Cha (04/09) : a accepté l'objectif de « 3 000-4 000 €/mois » sans explorer sa signification émotionnelle. A demandé si le prospect pouvait dépenser plus que son budget, signalant que le programme était plus cher.\n\nYacine (04/09) : bonne posture détendue et engagée, a découvert des objectifs profonds, mais n'a pas créé l'écart émotionnel en ne posant pas de questions sur le coût de l'inaction."},
+gold:{l:"Concept clé",t:"« Plus tu creuses en discovery, moins tu auras d'objections au closing. La discovery doit représenter 80 % de l'appel. »"}
+},
+
+// ── CHAPITRE 4 : MINI-OBJECTIONS & PRÉ-PITCH ───────────────────────
+{n:'04',tc:'g',tag:"Pré-pitch",t:"Questions différenciantes et qualification financière",
+i:"<a href='https://fathom.video/calls/809568313' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay Fathom</span><span class='replay-title'>Coaching du 04/09 matin — Pré-pitch et qualification</span><span class='replay-meta'>Jeux de rôle : Thai DO vs Issam + Yacine vs Thai DO</span></span></a>\n\nDeux jeux de rôle avec des profils opposés : un prospect idéal facile à closer, et un prospect hésitant réticent à parler d'argent.",
+pts:[
+{c:'g',b:"Remplacer les questions génériques",t:" : la question « De 1 à 10, où vous situez-vous ? » est impersonnelle et déclenche des associations négatives. Utiliser des analogies créatives (ex. : les réacteurs d'avion) pour se démarquer et capter l'attention."},
+{c:'g',b:"Approfondir le « pourquoi maintenant »",t:" : un prospect qui ne verbalise pas son urgence ne sera pas closable. La question manquante chez les débutants est souvent « Pourquoi maintenant ? ». Sans cette réponse, pas de momentum."},
+{c:'g',b:"Aborder le budget avec tact — l'analogie du chat et de la souris",t:" : demander directement l'épargne du prospect, c'est comme un chat qui montre ses griffes — la souris s'enfuit. Utiliser des phrases d'accroche : « Nous parlons business, donc parlons chiffres. Est-ce que ça vous convient ? » ou « Avez-vous prévu un budget pour investir en vous ? »"},
+{c:'g',b:"Anticiper l'objection financière",t:" : demander « Et si ça ne rentre pas dans votre budget ? » avant de révéler le prix. Cela prépare le terrain et évite la surprise au moment de l'annonce."},
+{c:'g',b:"Coachabilité > résultats",t:" : lors d'un challenge, les coachs évaluent la présence, le respect des process et la fiabilité — pas uniquement les ventes. Un closer peut être engagé en evergreen sans avoir closé une seule vente pendant le challenge."}
+],
+ex:{l:"Erreurs corrigées",t:"Thai DO : posture calme et fluide mais n'a pas demandé « Pourquoi maintenant ? », n'a pas challengé la croyance limitante du prospect, et n'a pas anticipé l'objection financière avant de révéler le prix.\n\nYacine : trop direct sur le budget (« Combien tu as d'épargne ? ») et a utilisé des questions fermées sans silence assumé."},
+gold:{l:"Concept clé",t:"« Le pré-pitch, c'est désarmer les bombes avant qu'elles n'explosent au moment du prix. »"}
+},
+
+// ── CHAPITRE 5 : PITCH & OFFRE ──────────────────────────────────────
+{n:'05',tc:'g',tag:"Pitch & Offre",t:"Structure de l'offre, technique de prix et profils",
+i:"<a href='https://fathom.video/calls/797706545' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay Fathom</span><span class='replay-title'>Coaching du 26/08 soir — Pitch, prix et adaptation aux profils</span><span class='replay-meta'>Jeu de rôle : NS vs Yacine M. (agent de sécurité, profil « rouge »)</span></span></a>\n\nCoaching centré sur la présentation du prix et l'adaptation au profil du prospect via le cadre DISC/PCM.",
+pts:[
+{c:'g',b:"La technique de présentation du prix",t:" : annoncer le prix total (5 000 €) d'abord pour établir la valeur. Révéler le plan en deux tranches comme une « bonne nouvelle ». Le rôle du closer est de vendre la première tranche de 2 500 € — l'équipe de coaching gère le suivi de la deuxième."},
+{c:'g',b:"L'adaptation aux profils DISC/PCM",t:" : Yacine M. a été identifié comme un profil « rouge » (dominant). Pour ce profil : utiliser des faits, des chiffres et des défis directs — éviter les discussions émotionnelles. L'adapter en temps réel en lisant le profil du prospect dans les premières minutes."},
+{c:'g',b:"Gérer les questions pièges",t:" : « Faites-vous du TikTok Shop ? » → « Non, je suis closer. Mon rôle est de sélectionner les candidats. Est-ce que cela change quelque chose pour vous ? » Questions techniques pointues → « Je ne veux pas vous donner de mauvaise information. Nous couvrons cela en détail dans le programme. »"},
+{c:'g',b:"Recadrer les objections",t:" : « Si vous faisiez 10 000 € de CA, ne chercheriez-vous pas à diversifier ? » Éduquer sur l'investissement : recadrer le « paiement » en « investissement » dans des compétences. Établir le leadership : cadrer les attentes dès le début."}
+],
+ex:{l:"Erreur corrigée — NS",t:"Cadrage trop « robotique » et pas assez humain. N'a pas creusé la douleur quand le prospect a qualifié son emploi d'« alimentaire ». A laissé le prospect prendre le contrôle quand celui-ci a demandé pourquoi le formateur vendait une formation s'il était déjà riche."},
+gold:null
+},
+
+// ── CHAPITRE 6 : TRAITEMENT DES OBJECTIONS ──────────────────────────
+{n:'06',tc:'g',tag:"Objections",t:"Process en 4 étapes, « aucune garantie » et objections financières",
+i:"Trois sessions couvrent ce thème — chacune sur un type d'objection différent.\n\n<a href='https://fathom.video/calls/802344204' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay 1</span><span class='replay-title'>Coaching du 29/08 — Process en 4 étapes et acompte symbolique</span><span class='replay-meta'>Jeu de rôle : Fabio vs Thomas (comptable HEC, 1 500 €/mois)</span></span></a>\n\n<a href='https://fathom.video/calls/806342856' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay 2</span><span class='replay-title'>Coaching du 02/09 — L'objection « aucune garantie »</span><span class='replay-meta'>Jeu de rôle : Aziz vs Yacine (peur de l'échec, échecs passés Amazon)</span></span></a>\n\n<a href='https://fathom.video/calls/811112645' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay 3</span><span class='replay-title'>Coaching du 05/09 — Objections financières, ancrage et ascenseur émotionnel</span><span class='replay-meta'>Jeu de rôle : Issam vs Sofiane (chômeur, budget 800-1 500 €)</span></span></a>",
+pts:[
+{c:'g',b:"Le process en 4 étapes (29/08)",t:" : 1) Accueillir — reconnaître l'objection pour désamorcer. 2) Valider le véhicule — repitcher brièvement pour confirmer l'adéquation. 3) Obtenir un engagement à 100 % — « Êtes-vous sûr à 100 % que ce programme peut vous aider ? » 4) Mettre en lumière l'incohérence — si oui à 100 % mais hésitation, pointer l'incohérence pour faire émerger la vraie objection."},
+{c:'g',b:"L'acompte symbolique (29/08)",t:" : pour les prospects qui veulent réfléchir (ex. : Salat Istikhara), proposer un acompte de 400 €, remboursable si le prospect change d'avis. Sécurise l'engagement sans risque. Répondre aux peurs dès le départ : quand le prospect dit « arnaque » ou « vente de rêve », recadrer sa méfiance comme un atout."},
+{c:'g',b:"L'objection « aucune garantie » — cadre en 5 étapes (02/09)",t:" : 1) Remercier le prospect. 2) Analogie de la salle de classe — « Si 10 élèves ont le même professeur, pourquoi certains réussissent ? » 3) Analogie du verre — « Tu cherches des raisons de ne pas commencer ou de réussir ? » 4) Recadrer en coût de l'inaction — « Quel est le plus grand risque : 3 000 € ou rester là 6 mois ? » 5) Posture détachée — « Si ta priorité est la sécurité, c'est ton choix. »"},
+{c:'g',b:"Recadrer le langage financier (05/09)",t:" : utiliser « investissement », « budget », « ressources » — jamais « épargne ». La technique de l'ancrage : « La plupart de nos clients ont des problèmes de trésorerie. Est-ce votre cas ? » normalise la situation et recueille des données financières indirectement."},
+{c:'g',b:"L'ascenseur émotionnel (05/09)",t:" : annoncer un prix élevé (5 000 €) pour établir la valeur, puis révéler le prix réel (2 500 €) comme une « bonne nouvelle ». Le contraste émotionnel transforme le soulagement en momentum de décision."},
+{c:'g',b:"Les critères de disqualification (05/09)",t:" : Temps — prospect qui travaille 12h/jour. Argent — budget irréaliste. État d'esprit — rejette la faute sur les autres ou attend des résultats garantis. Ne jamais révéler le prix avant d'avoir validé la valeur."}
+],
+ex:{l:"Erreurs corrigées",t:"Fabio (29/08) : posture calme et bon cadrage, mais coupait la parole sur les points de douleur, ne laissait pas de silences.\n\nAziz (02/09) : bonne posture mais parlait trop et posait trop peu de questions — a expliqué au lieu de faire verbaliser.\n\nIssam (05/09) : a annoncé le prix total d'un bloc sans avoir validé que le prospect était aligné avec la valeur, et sans proposer de solutions de paiement."},
+gold:{l:"Concept clé",t:"« Ne jamais révéler le prix avant d'avoir validé la valeur. Le prix est la dernière chose que le prospect entend, pas la première. »"}
+},
+
+// ── CHAPITRE 7 : PROFILS SPÉCIFIQUES ────────────────────────────────
+{n:'07',tc:'g',tag:"Profils avancés",t:"Vendre à des entrepreneurs de haut niveau",
+i:"<a href='https://fathom.video/calls/799382275' target='_blank' class='replay-card'><span class='replay-icon'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></span><span class='replay-info'><span class='replay-label'>Replay Fathom</span><span class='replay-title'>Coaching du 27/08 matin — Entrepreneurs de haut niveau</span><span class='replay-meta'>Jeu de rôle : Sofiane vs Anas (entrepreneur transport minier, 50 employés)</span></span></a>\n\nCoaching dédié à un profil spécifique : l'entrepreneur expérimenté, factuel, orienté investissement. Ce profil ne répond pas aux leviers émotionnels classiques.",
+pts:[
+{c:'g',b:"Adapter le langage à l'entrepreneur",t:" : les prospects entrepreneurs sont factuels et orientés investissement. Pas d'appels émotionnels — parler ROI, stratégies et chiffres. L'utilisation excessive de « mon frère » paraît peu authentique avec ce profil."},
+{c:'g',b:"Reprendre le contrôle de l'appel",t:" : des phrases comme « Je ne vous dérange pas ? » cèdent immédiatement le contrôle. Le closer doit établir son leadership dès le cadrage. Recadrer les questions personnelles en opportunités business : « En tant qu'entrepreneurs, nous devons parler chiffres. »"},
+{c:'g',b:"La technique du pré-pitch",t:" : proposer un prix élevé fictif (« Et si ça coûtait 10 000 € ? »). Observer la réaction — elle révèle l'état d'esprit d'investissement. Recadrer : « Rassurez-vous, ce n'est pas le prix. Je voulais voir comment vous évaluez un investissement. »"},
+{c:'g',b:"L'auto-closing en 3 étapes",t:" : 1) « Décrivez votre accompagnement idéal. » 2) « Avec cela, pensez-vous pouvoir réussir ? » 3) « Qu'est-ce qui pourrait encore vous empêcher ? » Le pitch devient la confirmation de sa propre décision."},
+{c:'g',b:"Traiter les objections de prix avec ce profil",t:" : « Si vous étiez certain de gagner 2 000 €/mois, est-ce que X € serait cher ? » Si le prospect hésite encore, la vraie objection est la peur du risque, pas le prix. Proposer un plan de paiement comme levier logistique, pas émotionnel."}
+],
+ex:{l:"Erreur corrigée — Sofiane",t:"Bonne gestion du calme mais n'a pas approfondi des indices majeurs : « diversifier les investissements », « quitter l'Afrique », historique d'investissement « plus perdu que gagné ». Chacun de ces indices aurait pu être un levier puissant."},
+gold:{l:"Concept clé",t:"« Un entrepreneur ne se close pas sur l'émotion — il se close sur la logique d'investissement. Le pitch doit être un business case, pas un appel aux sentiments. »"}
+}
+
+  ]
 }
 };
 // Merge MODS_EXTRA into MODS
@@ -647,8 +771,8 @@ function buildAnchor(){
   return h;
 }
 /* ====================== STRUCTURE DES MODULES ====================== */
-var ORDER=[1,2,3,11,4,6,9,10,7,8];
-var MNAME={1:'Fondations & Mindset',2:'Neurosciences & Decision',3:'Profils DISC + PCM',11:"Avant l'Appel",4:"Structure de l'appel",6:'Objections',9:"L'Ancrage",10:'Les Analogies',7:'Ferocite & Flow',8:'Performer & Grandir',12:'Ressources',13:'Bonus'};
+var ORDER=[1,2,3,11,4,6,9,10,7,8,14];
+var MNAME={1:'Fondations & Mindset',2:'Neurosciences & Decision',3:'Profils DISC + PCM',11:"Avant l'Appel",4:"Structure de l'appel",6:'Objections',9:"L'Ancrage",10:'Les Analogies',7:'Ferocite & Flow',8:'Performer & Grandir',12:'Ressources',13:'Bonus',14:'Coachings TTSM'};
 function modNum(id){var i=ORDER.indexOf(id);return i<0?'':('0'+(i+1)).slice(-2);}
 function modTotal(id){if(id===9)return ANC.length;if(id===10)return ANAL.length+ANAM.length;var m=MODS[id];return m?m.chs.length:0;}
 function modDone(id,prog){
