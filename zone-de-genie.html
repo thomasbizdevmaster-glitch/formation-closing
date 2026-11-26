@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zone de Génie — Module de formation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+:root {
+  --noir: #0A0A0A;
+  --noir-surface: #131313;
+  --noir-elevated: #1A1A1A;
+  --or: #C9A84C;
+  --or-light: #D9BE72;
+  --or-glow: rgba(201,168,76,0.12);
+  --or-glow-strong: rgba(201,168,76,0.25);
+  --ivoire: #F5F0E8;
+  --ivoire-70: rgba(245,240,232,0.7);
+  --ivoire-40: rgba(245,240,232,0.4);
+  --ivoire-15: rgba(245,240,232,0.12);
+  --ivoire-08: rgba(245,240,232,0.06);
+  --rouge: #C94C4C;
+  --vert: #4CAF7D;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --max-w: 640px;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--noir);
+  color: var(--ivoire);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  padding: 0 max(16px, env(safe-area-inset-left, 0px));
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+*,*::before,*::after { box-sizing: border-box; }
+h1,h2,h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+
+/* ========== NEURAL CANVAS ========== */
+#neural-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity .8s ease;
+}
+/* Vignette overlay */
+.vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+/* Ambient glow behind title */
+.ambient-glow {
+  position: fixed;
+  top: -15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 50vh;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity .8s;
+}
+
+/* ========== SCREENS ========== */
+.screen { display:none; min-height:100vh; min-height:100dvh; padding-block:3rem; position:relative; z-index:2; }
+.screen.active { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.inner { width:100%; max-width:var(--max-w); margin:0 auto; }
+
+/* ========== LANDING ========== */
+.landing > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.screen.active .landing > * {
+  animation: revealUp .7s cubic-bezier(.16,1,.3,1) forwards;
+}
+.screen.active .landing > :nth-child(1) { animation-delay: .4s; }
+.screen.active .landing > :nth-child(2) { animation-delay: .65s; }
+.screen.active .landing > :nth-child(3) { animation-delay: .8s; }
+.screen.active .landing > :nth-child(4) { animation-delay: .95s; }
+.screen.active .landing > :nth-child(5) { animation-delay: 1.15s; }
+.screen.active .landing > :nth-child(6) { animation-delay: 1.35s; }
+@keyframes revealUp { to { opacity:1; transform:translateY(0); } }
+
+.landing-badge { display:inline-block; font-size:.75rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--or); border:1px solid var(--or-glow-strong); background:var(--or-glow); padding:.35em 1em; border-radius:100px; margin-bottom:1.5rem; }
+.landing h1 {
+  font-size:clamp(2.5rem,7vw,4rem); margin:0 0 .5rem;
+  background: linear-gradient(120deg, var(--or) 0%, var(--or-light) 30%, #fff 50%, var(--or-light) 70%, var(--or) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s ease-in-out infinite 1.5s;
+}
+@keyframes shimmer { 0%{background-position:0% center} 50%{background-position:100% center} 100%{background-position:0% center} }
+.landing .subtitle { font-size:1.15rem; color:var(--ivoire-70); margin:0 0 2rem; }
+.landing .desc { color:var(--ivoire-40); font-size:.95rem; margin:0 0 2.5rem; max-width:520px; }
+.landing .time { color:var(--ivoire-40); font-size:.85rem; margin-top:1.5rem; }
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+  display:inline-flex; align-items:center; gap:.5em;
+  background:var(--or); color:var(--noir);
+  font-family:'Inter',sans-serif; font-size:1rem; font-weight:600;
+  padding:.85em 2em; border:none; border-radius:var(--radius);
+  cursor:pointer;
+  transition:background .2s,transform .15s,box-shadow .3s;
+}
+.btn-primary:hover {
+  background:var(--or-light);
+  box-shadow: 0 0 24px rgba(201,168,76,0.35), 0 0 60px rgba(201,168,76,0.1);
+}
+.btn-primary:active { transform:scale(.97); }
+#screen-landing .btn-primary {
+  font-size:1.05rem;
+  padding:.9em 2.2em;
+  animation: revealUp .7s cubic-bezier(.16,1,.3,1) forwards, btnGlow 3s ease-in-out infinite 2.5s;
+}
+@keyframes btnGlow { 0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0)} 50%{box-shadow:0 0 30px rgba(201,168,76,0.3),0 0 80px rgba(201,168,76,0.08)} }
+.btn-secondary { display:inline-flex; align-items:center; gap:.5em; background:transparent; color:var(--ivoire-70); font-family:'Inter',sans-serif; font-size:.95rem; font-weight:500; padding:.75em 1.5em; border:1px solid var(--ivoire-15); border-radius:var(--radius); cursor:pointer; transition:border-color .2s,color .2s; }
+.btn-secondary:hover { border-color:var(--ivoire-40); color:var(--ivoire); }
+.btn-text { background:none; border:none; color:var(--ivoire-40); font-family:'Inter',sans-serif; font-size:.9rem; cursor:pointer; padding:.5em 0; transition:color .2s; }
+.btn-text:hover { color:var(--ivoire-70); }
+
+/* ========== THEORY ========== */
+.zones-stack { display:flex; flex-direction:column; gap:2px; margin:2rem 0; }
+.zone-bar {
+  padding:.9rem 1.2rem; border-radius:6px; display:flex; justify-content:space-between; align-items:center; font-size:.9rem;
+  opacity:0; transform:translateX(-24px);
+}
+#screen-theory.active .zone-bar {
+  animation: slideInLeft .6s cubic-bezier(.16,1,.3,1) forwards;
+}
+#screen-theory.active .zone-bar:nth-child(1) { animation-delay: .15s; }
+#screen-theory.active .zone-bar:nth-child(2) { animation-delay: .3s; }
+#screen-theory.active .zone-bar:nth-child(3) { animation-delay: .45s; }
+#screen-theory.active .zone-bar:nth-child(4) { animation-delay: .6s; }
+@keyframes slideInLeft { to { opacity:1; transform:translateX(0); } }
+
+.zone-bar .label { font-weight:600; }
+.zone-bar .zdesc { font-size:.8rem; opacity:.8; text-align:right; }
+.zone-incomp { background:var(--ivoire-08); color:var(--ivoire-40); }
+.zone-comp { background:var(--ivoire-08); color:var(--ivoire-70); }
+.zone-exc { background:var(--or-glow); color:var(--or-light); border:1px solid rgba(201,168,76,.2); }
+.zone-gen {
+  background:linear-gradient(135deg,rgba(201,168,76,.25),rgba(201,168,76,.1)); color:var(--or); border:1px solid var(--or); font-weight:600;
+}
+#screen-theory.active .zone-gen {
+  animation: slideInLeft .6s cubic-bezier(.16,1,.3,1) forwards, goldGlow 2.5s ease-in-out 1.5s infinite;
+}
+@keyframes goldGlow { 0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0)} 50%{box-shadow:0 0 25px rgba(201,168,76,0.2)} }
+
+.callout {
+  background:rgba(26,26,26,0.7);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-left:3px solid var(--or); padding:1rem 1.25rem; border-radius:0 var(--radius) var(--radius) 0; margin:1.5rem 0; font-size:.92rem; color:var(--ivoire-70);
+}
+.callout strong { color:var(--or); }
+.theory-text { color:var(--ivoire-70); font-size:.95rem; margin:1.5rem 0 2rem; }
+
+/* ========== PROGRESS ========== */
+.progress-wrap { position:sticky; top:0; z-index:5; padding:1rem 0 .75rem; background:linear-gradient(var(--noir) 80%, transparent); }
+.progress-track { height:3px; background:var(--ivoire-08); border-radius:2px; overflow:hidden; }
+.progress-fill {
+  height:100%; border-radius:2px; transition:width .4s ease; width:0%;
+  background: linear-gradient(90deg, var(--or), var(--or-light), var(--or));
+  background-size: 200% 100%;
+  animation: progressShimmer 2.5s linear infinite;
+}
+@keyframes progressShimmer { to { background-position:200% 0; } }
+.progress-label { display:flex; justify-content:space-between; align-items:center; margin-top:.6rem; font-size:.78rem; color:var(--ivoire-40); letter-spacing:.04em; text-transform:uppercase; }
+
+/* ========== DIMENSION STEPPER ========== */
+.dim-stepper { display:flex; gap:.4rem; margin:1rem 0 1.5rem; flex-wrap:wrap; }
+.dim-step { font-size:.7rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--ivoire-40); padding:.25em .65em; border-radius:100px; border:1px solid transparent; transition:all .3s; white-space:nowrap; }
+.dim-step.active { color:var(--or); border-color:var(--or-glow-strong); background:var(--or-glow); }
+.dim-step.done { color:var(--vert); }
+.dim-step.done::after { content:' ✓'; font-size:.6em; }
+
+/* ========== SITUATION INTRO ========== */
+.sit-intro { text-align:center; padding:2rem 0 1rem; animation:fadeIn .6s ease; }
+.sit-number {
+  display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; border-radius:50%;
+  background:var(--or-glow); border:1px solid var(--or-glow-strong); color:var(--or); font-weight:700; font-size:1.3rem; font-family:'Playfair Display',serif; margin-bottom:1rem;
+  animation: ripplePulse 2.5s ease-out infinite;
+  position: relative;
+}
+.sit-number::before, .sit-number::after {
+  content:''; position:absolute; inset:0; border-radius:50%; border:1px solid rgba(201,168,76,0.2);
+  animation: rippleRing 2.5s ease-out infinite;
+}
+.sit-number::after { animation-delay:.8s; }
+@keyframes ripplePulse { 0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.2)} 50%{box-shadow:0 0 20px rgba(201,168,76,0.15)} }
+@keyframes rippleRing { 0%{transform:scale(1);opacity:.4} 100%{transform:scale(1.8);opacity:0} }
+.sit-intro h2 { color:var(--or); font-size:1.5rem; margin:0 0 .75rem; }
+.sit-intro p { color:var(--ivoire-40); font-size:.95rem; max-width:480px; margin:0 auto; line-height:1.6; }
+
+/* ========== QUESTION ========== */
+.q-dimension { font-size:.78rem; font-weight:600; color:var(--or); letter-spacing:.08em; text-transform:uppercase; margin-bottom:.75rem; }
+.q-text { font-size:1.25rem; margin:0 0 .75rem; color:var(--ivoire); }
+.q-hint { font-size:.85rem; color:var(--ivoire-40); font-style:italic; margin-bottom:1.5rem; }
+.answer-area {
+  width:100%; min-height:140px;
+  background:rgba(19,19,19,0.6);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--ivoire-15); border-radius:var(--radius);
+  color:var(--ivoire); font-family:'Inter',sans-serif; font-size:1rem; line-height:1.6; padding:1rem 1.2rem;
+  resize:vertical; transition:border-color .3s,box-shadow .3s;
+}
+.answer-area:focus {
+  outline:none; border-color:var(--or);
+  box-shadow:0 0 0 3px var(--or-glow), 0 0 30px rgba(201,168,76,0.08);
+}
+.answer-area::placeholder { color:var(--ivoire-40); }
+.char-info { font-size:.78rem; color:var(--ivoire-40); margin-top:.5rem; transition:color .2s; }
+.char-info.good { color:var(--vert); }
+
+/* ========== RELANCE ========== */
+.relance-wrap { margin-top:.75rem; }
+.relance-toggle { background:none; border:none; color:var(--or-light); font-family:'Inter',sans-serif; font-size:.82rem; cursor:pointer; padding:.4em 0; opacity:.7; transition:opacity .2s; }
+.relance-toggle:hover { opacity:1; }
+.relance-text {
+  display:none;
+  background:rgba(26,26,26,0.7); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border-radius:var(--radius); padding:1rem 1.2rem; margin-top:.5rem; font-size:.88rem; color:var(--ivoire-70); line-height:1.6; border:1px solid var(--ivoire-08);
+}
+.relance-text.open { display:block; animation:fadeIn .3s ease; }
+.q-nav { display:flex; justify-content:space-between; align-items:center; margin-top:2rem; gap:1rem; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+/* ========== SYNTHESIS ========== */
+.synthesis-center { text-align:center; padding:2rem 0; }
+.synthesis-orb {
+  width:90px; height:90px; margin:0 auto 1.5rem; border-radius:50%;
+  background:radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  border:1px solid rgba(201,168,76,0.25);
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+  animation: orbPulse 2.2s ease-in-out infinite;
+}
+.synthesis-orb::before, .synthesis-orb::after {
+  content:''; position:absolute; border-radius:50%; border:1px solid rgba(201,168,76,0.12);
+}
+.synthesis-orb::before { inset:-14px; animation:orbExpand 3s ease-in-out infinite; }
+.synthesis-orb::after { inset:-30px; animation:orbExpand 3s ease-in-out infinite .8s; }
+.synthesis-orb span { font-size:2.2rem; color:var(--or); }
+@keyframes orbPulse { 0%,100%{transform:scale(1);opacity:.7} 50%{transform:scale(1.08);opacity:1} }
+@keyframes orbExpand { 0%,100%{transform:scale(1);opacity:.25} 50%{transform:scale(1.15);opacity:0} }
+
+.synthesis-step { font-size:.92rem; color:var(--ivoire-40); margin:.6rem 0; opacity:0; transform:translateY(8px); transition:opacity .4s,transform .4s; }
+.synthesis-step.visible { opacity:1; transform:translateY(0); }
+.synthesis-step.done { color:var(--or); }
+
+/* ========== RESULT ========== */
+.result-header { text-align:center; margin-bottom:2rem; opacity:0; }
+.result-header.revealed { animation:resultReveal .8s cubic-bezier(.16,1,.3,1) forwards; }
+@keyframes resultReveal { from{opacity:0;transform:scale(.9) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+
+.result-emoji { font-size:4rem; margin-bottom:.5rem; }
+.result-name {
+  font-size:clamp(1.8rem,5vw,2.4rem); margin:0 0 .3rem;
+  background:linear-gradient(135deg, var(--or), var(--or-light));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.result-tagline { font-size:1.1rem; color:var(--ivoire-70); margin:0; font-style:italic; }
+.result-card {
+  background:rgba(19,19,19,0.6);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--ivoire-15); border-radius:var(--radius-lg);
+  padding:2rem 1.5rem; margin-bottom:2rem;
+  opacity:0; position:relative;
+  box-shadow:0 0 40px rgba(201,168,76,0.04);
+}
+.result-card.revealed { animation:cardReveal .7s cubic-bezier(.16,1,.3,1) .3s forwards; }
+@keyframes cardReveal { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* Subtle gold border glow */
+.result-card::before {
+  content:''; position:absolute; inset:-1px; border-radius:var(--radius-lg);
+  background:linear-gradient(135deg, rgba(201,168,76,0.2), transparent 40%, transparent 60%, rgba(201,168,76,0.15));
+  z-index:-1;
+  mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite:exclude; -webkit-mask-composite:xor;
+  padding:1px;
+}
+
+.result-section { margin-bottom:1.5rem; }
+.result-section:last-child { margin-bottom:0; }
+.result-section h3 {
+  font-size:1rem; margin:0 0 .5rem; font-family:'Inter',sans-serif; font-weight:600; letter-spacing:.03em; text-transform:uppercase;
+  background:linear-gradient(90deg, var(--or), var(--or-light));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.result-section p { color:var(--ivoire-70); font-size:.95rem; margin:0; }
+.mechanism-flow { margin:.75rem 0; }
+.mechanism-step { display:flex; align-items:flex-start; gap:.75rem; margin-bottom:.75rem; }
+.mechanism-step .step-num { flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--or-glow); border:1px solid var(--or-glow-strong); color:var(--or); font-size:.72rem; font-weight:700; margin-top:.1rem; }
+.mechanism-step .step-text { color:var(--ivoire-70); font-size:.92rem; line-height:1.5; }
+.result-quote { border-left:2px solid var(--or-glow-strong); padding:.5rem 0 .5rem 1rem; margin:.5rem 0; color:var(--ivoire-70); font-size:.9rem; font-style:italic; }
+.result-tips { list-style:none; padding:0; margin:0; }
+.result-tips li { position:relative; padding-left:1.5rem; margin-bottom:.6rem; font-size:.92rem; color:var(--ivoire-70); }
+.result-tips li::before { content:'→'; position:absolute; left:0; color:var(--or); font-weight:600; }
+.trap-box {
+  background:rgba(201,75,75,.06);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(201,75,75,.15); border-radius:var(--radius); padding:1rem 1.2rem; margin-top:1rem;
+}
+.trap-box h3 { color:var(--rouge)!important; -webkit-text-fill-color:var(--rouge)!important; background:none!important; }
+.trap-box p { font-size:.9rem!important; }
+.evolution-box {
+  background:rgba(76,168,201,.06);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(76,168,201,.15); border-radius:var(--radius); padding:1rem 1.2rem; margin-top:1rem;
+}
+.evolution-box h3 { color:#4CA8C9!important; -webkit-text-fill-color:#4CA8C9!important; background:none!important; }
+.evolution-box p { font-size:.9rem!important; margin-bottom:.5rem; }
+.evolution-box p:last-child { margin-bottom:0; }
+.confidence-badge { display:inline-block; font-size:.75rem; font-weight:500; padding:.3em .8em; border-radius:100px; margin-bottom:1rem; }
+.confidence-high { background:rgba(76,175,125,.15); color:var(--vert); border:1px solid rgba(76,175,125,.3); }
+.confidence-mid { background:var(--or-glow); color:var(--or); border:1px solid rgba(201,168,76,.3); }
+.confidence-low { background:rgba(245,240,232,.05); color:var(--ivoire-40); border:1px solid var(--ivoire-15); }
+.result-actions { display:flex; flex-direction:column; align-items:center; gap:.75rem; opacity:0; }
+.result-actions.revealed { animation:revealUp .6s cubic-bezier(.16,1,.3,1) .6s forwards; }
+
+/* ========== PROMPT ========== */
+.prompt-box {
+  width:100%; min-height:280px;
+  background:rgba(19,19,19,0.6);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--ivoire-15); border-radius:var(--radius);
+  color:var(--ivoire-70); font-family:'Inter',monospace; font-size:.82rem; line-height:1.55; padding:1rem; resize:vertical; margin:1rem 0;
+}
+.prompt-box:focus { outline:none; border-color:var(--or); box-shadow:0 0 0 3px var(--or-glow); }
+
+/* ========== TOAST ========== */
+.toast { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(100px); background:var(--or); color:var(--noir); font-weight:600; font-size:.9rem; padding:.7em 1.5em; border-radius:100px; opacity:0; transition:transform .3s,opacity .3s; z-index:20; pointer-events:none; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:480px){
+  .q-text{font-size:1.1rem}
+  .result-card{padding:1.5rem 1.2rem}
+  .q-nav{flex-direction:column}
+  .q-nav .btn-secondary{order:2}
+  .q-nav .btn-primary{width:100%;justify-content:center}
+}
+
+/* ========== REDUCED MOTION ========== */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+  #neural-bg{display:none}
+  .landing>*{opacity:1;transform:none}
+  .zone-bar{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="neural-bg"></canvas>
+<div class="vignette"></div>
+<div class="ambient-glow" id="ambient-glow"></div>
+
+<!-- LANDING -->
+<section class="screen active" id="screen-landing">
+  <div class="inner landing">
+    <div class="landing-badge">Module de formation</div>
+    <h1>Zone de Génie</h1>
+    <p class="subtitle">Découvre ce que tu fais mieux que personne — et comment l'utiliser en closing.</p>
+    <p class="desc">3 situations vécues, décomposées étape par étape, pour faire émerger ton mécanisme inconscient. Inspiré du <strong>MO2I</strong> de Joël Guillon et des travaux de <strong>Gay Hendricks</strong> (<em>The Big Leap</em>).</p>
+    <button class="btn-primary" onclick="showScreen('theory')">Commencer l'exercice</button>
+    <p class="time">~25 minutes de réflexion profonde</p>
+  </div>
+</section>
+
+<!-- THEORY -->
+<section class="screen" id="screen-theory">
+  <div class="inner">
+    <h2 style="text-align:center;margin-bottom:.5rem">Les 4 Zones</h2>
+    <p style="text-align:center;color:var(--ivoire-40);margin-bottom:1.5rem">D'après Gay Hendricks — <em>The Big Leap</em></p>
+    <div class="zones-stack">
+      <div class="zone-bar zone-incomp"><span class="label">Zone d'Incompétence</span><span class="zdesc">Ce que tu fais mal</span></div>
+      <div class="zone-bar zone-comp"><span class="label">Zone de Compétence</span><span class="zdesc">Ce que tu fais correctement</span></div>
+      <div class="zone-bar zone-exc"><span class="label">Zone d'Excellence ⚠️</span><span class="zdesc">Ce que tu fais très bien — le piège</span></div>
+      <div class="zone-bar zone-gen"><span class="label">Zone de Génie ✦</span><span class="zdesc">Ce que SEUL TOI fais comme ça</span></div>
+    </div>
+    <div class="callout">
+      <strong>Le piège de l'Excellence.</strong> C'est ce que tu fais très bien, ce pour quoi on te reconnaît. Mais ce n'est pas ton génie. La zone d'Excellence est confortable — et c'est pour ça qu'on y reste coincé toute sa vie.
+    </div>
+    <p class="theory-text">Cet exercice utilise une méthode de coaching profond. On ne va pas te demander « c'est quoi ton talent » — on va te demander de <strong style="color:var(--or)">raconter 3 situations précises</strong>, et ton mécanisme va apparaître de lui-même.</p>
+    <p class="theory-text" style="font-size:.88rem">La méthode s'inspire du <strong style="color:var(--or)">MO2I</strong> (Mode Opératoire Identitaire) de Joël Guillon — ton fonctionnement inconscient, construit avant tes 16 ans — croisé avec les travaux de <strong style="color:var(--or)">Gay Hendricks</strong> sur la Zone de Génie.</p>
+    <div style="text-align:center;margin-top:2rem">
+      <button class="btn-primary" onclick="startQuestions()">C'est parti →</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="screen" id="screen-questions">
+  <div class="inner">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-label"><span id="phase-label"></span><span id="q-counter"></span></div>
+    </div>
+    <div id="sit-intro-container"></div>
+    <div id="question-container">
+      <div class="dim-stepper" id="dim-stepper"></div>
+      <div class="q-dimension" id="q-dimension"></div>
+      <h2 class="q-text" id="q-text"></h2>
+      <p class="q-hint" id="q-hint"></p>
+      <textarea class="answer-area" id="answer-input" placeholder="Prends le temps de raconter en détail..."></textarea>
+      <div class="char-info" id="char-info"></div>
+      <div class="relance-wrap">
+        <button class="relance-toggle" onclick="toggleRelance()">💡 Besoin d'aide pour répondre ?</button>
+        <p class="relance-text" id="relance-text"></p>
+      </div>
+      <div class="q-nav">
+        <button class="btn-secondary" id="btn-prev" onclick="prevQ()">← Précédent</button>
+        <button class="btn-primary" id="btn-next" onclick="nextQ()">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYNTHESIS -->
+<section class="screen" id="screen-synthesis">
+  <div class="inner synthesis-center">
+    <div class="synthesis-orb"><span>✦</span></div>
+    <h2>Analyse en cours</h2>
+    <p style="color:var(--ivoire-40);font-size:.9rem;margin-bottom:1.5rem">Croisement de tes 3 situations...</p>
+    <div id="synthesis-steps"></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="screen" id="screen-result">
+  <div class="inner">
+    <div class="result-header" id="result-header">
+      <div class="result-emoji" id="r-emoji"></div>
+      <h1 class="result-name" id="r-name"></h1>
+      <p class="result-tagline" id="r-tagline"></p>
+    </div>
+    <div class="result-card" id="result-card"></div>
+    <div class="result-actions" id="result-actions">
+      <button class="btn-primary" onclick="showScreen('prompt')">Aller plus loin →</button>
+      <button class="btn-secondary" onclick="copyResult()">Copier mon profil</button>
+      <button class="btn-secondary back-formation" style="display:none" onclick="backToFormation()">← Retour à ma formation</button>
+      <button class="btn-text" onclick="restart()">Recommencer l'exercice</button>
+    </div>
+  </div>
+</section>
+
+<!-- PROMPT -->
+<section class="screen" id="screen-prompt">
+  <div class="inner">
+    <h2>Aller plus loin</h2>
+    <p style="color:var(--ivoire-70);margin-bottom:.5rem">Copie ce prompt et colle-le dans une IA gratuite (Claude, ChatGPT, Gemini) pour un coaching approfondi de ta zone de génie :</p>
+    <textarea class="prompt-box" id="prompt-output" readonly></textarea>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <button class="btn-primary" onclick="copyPrompt()">Copier le prompt</button>
+      <button class="btn-secondary" onclick="showScreen('result')">← Retour à mon profil</button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================
+   NEURAL NETWORK BACKGROUND
+   ========================================================== */
+const canvas=document.getElementById('neural-bg');
+const ctx=canvas.getContext('2d');
+let cW,cH;
+
+function resizeCanvas(){
+  cW=canvas.width=window.innerWidth;
+  cH=canvas.height=window.innerHeight;
+}
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+
+const GOLD=[201,168,76];
+const GOLD_LIGHT=[235,215,140];
+const IVORY=[245,240,232];
+let neuralMode='normal'; // normal | synthesis | burst
+const neuralOpacity={landing:.55,theory:.25,questions:.15,synthesis:.7,result:.35,prompt:.15};
+let animTime=0;
+
+class NNode{
+  constructor(){
+    this.x=Math.random()*cW;
+    this.y=Math.random()*cH;
+    this.vx=(Math.random()-.5)*.3;
+    this.vy=(Math.random()-.5)*.3;
+    this.r=Math.random()*2.2+.8;
+    this.baseOp=Math.random()*.5+.2;
+    this.pulsePhase=Math.random()*Math.PI*2;
+    this.pulseSpeed=.008+Math.random()*.012;
+    this.bright=Math.random()<.15; // 15% des nodes sont des "hubs" plus brillants
+    if(this.bright){this.r*=1.6;this.baseOp=.7+Math.random()*.3;}
+  }
+  update(){
+    this.x+=this.vx; this.y+=this.vy;
+    if(this.x<0||this.x>cW)this.vx*=-1;
+    if(this.y<0||this.y>cH)this.vy*=-1;
+    this.pulsePhase+=this.pulseSpeed;
+  }
+  draw(){
+    const pulse=.6+Math.sin(this.pulsePhase)*.4;
+    const op=this.baseOp*pulse;
+    const col=this.bright?GOLD_LIGHT:GOLD;
+    // Outer glow (large, diffuse)
+    if(this.bright){
+      const grd=ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.r*8);
+      grd.addColorStop(0,`rgba(${IVORY[0]},${IVORY[1]},${IVORY[2]},${op*.12})`);
+      grd.addColorStop(.4,`rgba(${GOLD_LIGHT[0]},${GOLD_LIGHT[1]},${GOLD_LIGHT[2]},${op*.06})`);
+      grd.addColorStop(1,`rgba(${GOLD[0]},${GOLD[1]},${GOLD[2]},0)`);
+      ctx.beginPath();ctx.arc(this.x,this.y,this.r*8,0,Math.PI*2);
+      ctx.fillStyle=grd;ctx.fill();
+    }
+    // Mid glow
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r*3.5,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},${op*.1})`;
+    ctx.fill();
+    // Core
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},${op})`;
+    ctx.fill();
+    // Hot center (blanc-ivoire)
+    if(this.bright||op>.4){
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.r*.4,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${IVORY[0]},${IVORY[1]},${IVORY[2]},${op*.6})`;
+      ctx.fill();
+    }
+  }
+}
+
+const nodeCount=Math.min(70, Math.floor(window.innerWidth/8));
+const nodes=Array.from({length:nodeCount},()=>new NNode());
+
+class Pulse{
+  constructor(a,b){
+    this.ax=a.x;this.ay=a.y;this.bx=b.x;this.by=b.y;
+    this.t=0;this.speed=.012+Math.random()*.01;
+    this.trail=[];
+  }
+  update(){
+    this.t+=this.speed;
+    const x=this.ax+(this.bx-this.ax)*this.t;
+    const y=this.ay+(this.by-this.ay)*this.t;
+    this.trail.push({x,y,op:1});
+    if(this.trail.length>12)this.trail.shift();
+    this.trail.forEach(pt=>pt.op*=.88);
+    return this.t<1;
+  }
+  draw(){
+    const x=this.ax+(this.bx-this.ax)*this.t;
+    const y=this.ay+(this.by-this.ay)*this.t;
+    const fade=Math.sin(this.t*Math.PI);
+    // Trail
+    this.trail.forEach(pt=>{
+      ctx.beginPath();
+      ctx.arc(pt.x,pt.y,1.5,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${GOLD_LIGHT[0]},${GOLD_LIGHT[1]},${GOLD_LIGHT[2]},${pt.op*.3*fade})`;
+      ctx.fill();
+    });
+    // Head glow
+    const grd=ctx.createRadialGradient(x,y,0,x,y,12);
+    grd.addColorStop(0,`rgba(${IVORY[0]},${IVORY[1]},${IVORY[2]},${.5*fade})`);
+    grd.addColorStop(.3,`rgba(${GOLD_LIGHT[0]},${GOLD_LIGHT[1]},${GOLD_LIGHT[2]},${.2*fade})`);
+    grd.addColorStop(1,`rgba(${GOLD[0]},${GOLD[1]},${GOLD[2]},0)`);
+    ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);
+    ctx.fillStyle=grd;ctx.fill();
+    // Core bright dot
+    ctx.beginPath();
+    ctx.arc(x,y,2.5,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${IVORY[0]},${IVORY[1]},${IVORY[2]},${.85*fade})`;
+    ctx.fill();
+  }
+}
+
+let pulses=[];
+let burstParticles=[];
+
+class BurstP{
+  constructor(cx,cy){
+    const a=Math.random()*Math.PI*2;
+    const spd=2+Math.random()*4;
+    this.x=cx;this.y=cy;
+    this.vx=Math.cos(a)*spd;this.vy=Math.sin(a)*spd;
+    this.life=1;this.decay=.006+Math.random()*.012;
+    this.r=Math.random()*2.5+1;
+    this.bright=Math.random()<.3;
+  }
+  update(){this.x+=this.vx;this.y+=this.vy;this.vy+=.015;this.life-=this.decay;return this.life>0;}
+  draw(){
+    const col=this.bright?IVORY:GOLD_LIGHT;
+    // Glow
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r*4,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${GOLD[0]},${GOLD[1]},${GOLD[2]},${this.life*.12})`;
+    ctx.fill();
+    // Core
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${col[0]},${col[1]},${col[2]},${this.life*.9})`;
+    ctx.fill();
+  }
+}
+
+function triggerBurst(){
+  const cx=cW/2,cy=cH*0.3;
+  for(let i=0;i<60;i++)burstParticles.push(new BurstP(cx,cy));
+}
+
+function animate(){
+  ctx.clearRect(0,0,cW,cH);
+  animTime++;
+
+  const isSynth=neuralMode==='synthesis';
+  const maxDist=isSynth?250:160;
+  const pulseRate=isSynth?.09:.03;
+  const connBaseOp=isSynth?.25:.15;
+
+  nodes.forEach(n=>{n.update();n.draw();});
+
+  // Connections with glow
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<maxDist){
+        const strength=1-d/maxDist;
+        const op=strength*connBaseOp;
+        const bothBright=nodes[i].bright&&nodes[j].bright;
+        const oneBright=nodes[i].bright||nodes[j].bright;
+        // Glow line (wider, softer) for bright connections
+        if(oneBright&&strength>.3){
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x,nodes[i].y);
+          ctx.lineTo(nodes[j].x,nodes[j].y);
+          ctx.strokeStyle=`rgba(${GOLD_LIGHT[0]},${GOLD_LIGHT[1]},${GOLD_LIGHT[2]},${op*.3})`;
+          ctx.lineWidth=bothBright?3:2;
+          ctx.stroke();
+        }
+        // Main line
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x,nodes[i].y);
+        ctx.lineTo(nodes[j].x,nodes[j].y);
+        ctx.strokeStyle=`rgba(${GOLD[0]},${GOLD[1]},${GOLD[2]},${op*(oneBright?1.3:1)})`;
+        ctx.lineWidth=oneBright?.8:.5;
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Spawn pulses — more frequent, allow more simultaneous
+  const maxPulses=isSynth?12:5;
+  if(Math.random()<pulseRate&&pulses.length<maxPulses){
+    const i=Math.floor(Math.random()*nodes.length);
+    const j=Math.floor(Math.random()*nodes.length);
+    if(i!==j){
+      const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y;
+      if(Math.sqrt(dx*dx+dy*dy)<maxDist*1.3) pulses.push(new Pulse(nodes[i],nodes[j]));
+    }
+  }
+  pulses=pulses.filter(p=>{p.draw();return p.update();});
+
+  // Burst
+  burstParticles=burstParticles.filter(p=>{p.draw();return p.update();});
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+
+/* ==========================================================
+   ZONE DE GÉNIE v2 — LOGIC
+   3 situations vécues × 4 dimensions + Miroir
+   ========================================================== */
+
+const QUESTIONS=[
+  {situation:1,sitName:'Situation récente',isFirst:true,
+   sitIntro:"Première situation. Pense à un moment récent — pro ou perso — où tu as vraiment aidé quelqu'un. Pas un exploit. Un moment où tu sentais que tu étais à ta place.",
+   type:'context',dim:'Le contexte',
+   text:"Décris la situation. Qui était cette personne et que vivait-elle ?",
+   hint:"Le décor : la personne, son problème ou ce qu'elle traversait.",
+   relance:"Ça peut être simple : un ami perdu dans une décision, un collègue bloqué, un client qui hésitait, un proche qui avait besoin de parler. C'était quoi ?"},
+  {situation:1,type:'trigger',dim:'Le déclencheur',
+   text:"Qu'est-ce que tu as capté chez cette personne — quelque chose que d'autres n'auraient peut-être pas vu ?",
+   hint:"Pas ce que tout le monde voyait. Ce que TOI tu as remarqué.",
+   relance:"Un ton de voix ? Une contradiction entre ce qu'elle disait et ce qu'elle montrait ? Quelque chose qu'elle n'osait pas dire ? Un besoin caché derrière sa demande ?"},
+  {situation:1,type:'action',dim:"L'action",
+   text:"Concrètement, qu'est-ce que tu as fait ? Décris tes gestes, tes mots, ta façon de faire.",
+   hint:"Pas ce que tu aurais DÛ faire. Ce que tu as FAIT, instinctivement.",
+   relance:"Tu as posé une question précise ? Reformulé ce qu'elle disait ? Laissé un silence ? Donné un exemple de ta vie ? Challengé une croyance ? Décris le moment."},
+  {situation:1,type:'impact',dim:"L'impact",
+   text:"Qu'est-ce qui a changé chez cette personne après ? Qu'a-t-elle dit, fait, ou montré de différent ?",
+   hint:"Le résultat concret — même subtil.",
+   relance:"Un changement d'expression ? Une phrase du type « ah mais oui... » ? Un soupir de soulagement ? Une décision prise ensuite ? Un message reçu après ?"},
+
+  {situation:2,sitName:'Autre contexte',isFirst:true,
+   sitIntro:"Deuxième situation — un contexte DIFFÉRENT. Si la première était pro, pense à du perso, ou l'inverse. On cherche ce qui revient partout.",
+   type:'context',dim:'Le contexte',
+   text:"Nouvelle situation, nouveau contexte. Qui était cette personne et que vivait-elle ?",
+   hint:"Un autre moment, un autre domaine — mais où tu as aussi vraiment aidé quelqu'un.",
+   relance:"Cherche dans un domaine différent du premier : famille, amitié, sport, bénévolat, rencontre... Un moment où tu étais naturellement utile."},
+  {situation:2,type:'trigger',dim:'Le déclencheur',
+   text:"Encore une fois — qu'est-ce que tu as vu ou senti que d'autres auraient raté ?",
+   hint:"Le signal que tu as capté chez cette personne.",
+   relance:"Ferme les yeux, repense à ce moment. Qu'est-ce qui t'a fait réagir ? Qu'est-ce que tu savais avant même que la personne le dise ?"},
+  {situation:2,type:'action',dim:"L'action",
+   text:"Qu'est-ce que tu as fait concrètement ? Comment t'y es-tu pris ?",
+   hint:"Même question, autre histoire — on cherche le pattern.",
+   relance:"Décris le moment comme si tu le revivais. Qu'est-ce que tu as dit ? Comment tu t'es positionné ? Qu'est-ce qui s'est passé ensuite ?"},
+  {situation:2,type:'impact',dim:"L'impact",
+   text:"Résultat : qu'est-ce qui a changé chez cette personne après ?",
+   hint:"L'impact — même petit, même subtil.",
+   relance:"Comment cette personne était AVANT et APRÈS ton intervention ? Qu'est-ce qui était différent ?"},
+
+  {situation:3,sitName:"L'origine",isFirst:true,
+   sitIntro:"Troisième situation — la plus importante. Remonte avant tes 16 ans. Il y a un moment où tu faisais DÉJÀ ce que tu fais aujourd'hui. La zone de génie se construit très tôt.",
+   type:'context',dim:'Le contexte',
+   text:"Raconte ce souvenir. Où étais-tu, quel âge avais-tu, que se passait-il ?",
+   hint:"Un moment d'enfance ou d'adolescence où tu te sentais vraiment TOI.",
+   relance:"À l'école, en famille, avec des amis, dans un sport... Pense à un moment où tu te sentais vivant, utile, à ta place. Même tout petit."},
+  {situation:3,type:'trigger',dim:'Le déclencheur',
+   text:"Qu'est-ce qui t'a poussé à agir dans ce moment ? Qu'avais-tu perçu ?",
+   hint:"Même enfant, il y avait déjà un déclencheur.",
+   relance:"Tu avais vu que quelqu'un avait besoin d'aide ? Senti une injustice ? Compris quelque chose avant les autres ? Qu'est-ce qui t'a fait bouger ?"},
+  {situation:3,type:'action',dim:"L'action",
+   text:"Qu'est-ce que tu as fait ? Comment l'enfant ou l'ado que tu étais s'y est pris ?",
+   hint:"Les moyens étaient différents, mais le MÉCANISME était déjà là.",
+   relance:"Tu as parlé ? Montré ? Organisé quelque chose ? Protégé quelqu'un ? Expliqué ? Décris ce que tu as fait, même si ça te semble banal."},
+  {situation:3,type:'impact',dim:"L'impact",
+   text:"Comment ça s'est terminé ? Qu'est-ce que tu as ressenti ?",
+   hint:"Ce sentiment-là, c'est souvent la signature de ta zone de génie.",
+   relance:"Fier ? Utile ? À ta place ? Quelqu'un t'a remercié ? Qu'est-ce qui fait que tu t'en souviens encore aujourd'hui ?"},
+
+  {situation:0,sitName:'Le Miroir',isFirst:true,
+   sitIntro:"Dernière étape. Relis mentalement tes 3 histoires — la récente, celle d'un autre contexte, et celle de ton enfance — et cherche le fil rouge.",
+   type:'mirror',dim:'Le fil rouge',
+   text:"Qu'est-ce qui REVIENT dans tes 3 histoires ? Le même réflexe, la même approche, le même type de résultat ?",
+   hint:"Pas besoin d'être sûr. Dis ce que tu sens, même vaguement.",
+   relance:"Compare : est-ce que tu détectes toujours le même type de chose ? Tu agis toujours de la même façon ? Le résultat est toujours similaire ?"},
+  {situation:0,type:'mirror',dim:'Ta formulation',
+   text:"Si tu devais expliquer à un ami ce que tu fais naturellement — en 2-3 phrases, avec tes mots — tu dirais quoi ?",
+   hint:"Pas de jargon. Comment tu le dirais simplement.",
+   relance:"Commence par : « Moi ce que je fais, c'est que... » ou « En fait, je suis le genre de personne qui... »"},
+
+  {situation:4,sitName:'Ton contexte pro',isFirst:true,
+   sitIntro:"Dernière ligne droite. Pour que l'analyse soit vraiment utile, on a besoin de comprendre ce que tu fais au quotidien.",
+   type:'context_pro',dim:'Ton activité',
+   text:"C'est quoi ton métier, ton activité ? Décris ce que tu fais au quotidien en 2-3 phrases.",
+   hint:"Pas ton titre officiel. Ce que tu FAIS vraiment.",
+   relance:"Tu vends ? Tu accompagnes ? Tu coaches ? Tu gères une équipe ? Tu es indépendant ? Décris ta journée type en quelques mots."},
+  {situation:4,type:'context_pro',dim:'Ton génie au travail',
+   text:"Raconte un moment récent dans ton TRAVAIL où tu as senti que tu faisais vraiment la différence — pas juste le job, mais TOI.",
+   hint:"Un moment professionnel où tu étais dans ta zone.",
+   relance:"Un appel, une réunion, un échange avec un client ou un collègue. Un moment où tu t'es dit « là, c'est moi ». Qu'est-ce qui s'est passé ?"}
+];
+
+const DIMS=['Le contexte','Le déclencheur',"L'action","L'impact"];
+
+const STOP=new Set(['je','tu','il','elle','on','nous','vous','ils','elles','me','te','se','le','la','les','lui','leur','leurs','un','une','des','du','de','au','aux','a','y','en','dans','pour','par','sur','avec','sans','sous','entre','vers','chez','contre','et','ou','mais','donc','car','ni','que','qui','dont','est','suis','es','sont','était','été','être','ai','as','ont','avait','avoir','fait','faire','fais','va','vais','aller','peut','peux','pouvoir','doit','dois','ne','pas','plus','très','bien','aussi','encore','même','tout','tous','toute','toutes','trop','peu','assez','si','alors','quand','comme','comment','pourquoi','ce','cette','ces','cet','ça','cela','mon','ma','mes','ton','ta','tes','son','sa','ses','notre','votre','là','ici','non','oui','faut','fois','chose','choses','quelque','quelques','autre','autres','après','avant','depuis','pendant','vraiment','juste','souvent','toujours','jamais','déjà','dit','dire','dis','mis','mettre','vois','voir','vu','eu','pris','prise','rien','bon','bonne','petit','petite','grand','grande','beaucoup','gens','personne','personnes','parce','moment','coup','genre','truc','façon','manière','point','côté','moi','toi','soi','eux','ceux','celle','celles','chaque','quel','quelle','avais','étais','avait','étaient','commencé','allé','venu','parti','donné','où']);
+
+const CATS={
+  perception:['voir','regard','observe','détecter','détecté','détecte','sentir','senti','sens','ressenti','intuition','intuitif','percevoir','perçu','lire','deviner','capter','capté','remarquer','remarqué','déceler','décrypter','analyser','identifier','profil','non-dit','invisible','caché','derrière','percer','décoder','flair','instinct','radar','repérer','repéré','discerner','lecture','interpréter','signal','indice','subtil','nuance','anticiper','pressentir','entre les lignes','yeux','savoir avant'],
+  communication:['parler','parlé','expliquer','expliqué','mot','mots','reformuler','reformulé','reformulation','formuler','pédagogie','pédagogue','transmettre','enseigner','vulgariser','simplifier','clarifier','clarifié','verbaliser','verbalisé','nommer','nommé','question','questions','voix','tonalité','discuter','phrase','articuler','exprimer','expression','raconter','communiquer','message','mettre des mots','trouver les mots','posé la question'],
+  empathy:['écoute','écouter','écouté','comprendre','compris','empathie','bienveillance','bienveillant','patience','patient','accompagner','accompagné','soutenir','soutenu','aider','aidé','aide','attention','attentif','présence','présent','chaleur','chaleureux','humain','humanité','coeur','sincère','sincérité','authenticité','authentique','respect','douceur','doux','douce','compassion','sensible','sensibilité','touché','touchée','émotion','émotionnel','émotionnelle','prendre soin','entendre','recevoir','accueillir'],
+  challenge:['challenger','challengé','pousser','poussé','questionner','confronter','provoquer','éveiller','éveillé','réveiller','secouer','bousculer','déclic','déclencher','conscientiser','conscience','prise de conscience','responsabiliser','vérité','honnêteté','honnête','direct','directement','inconfort','oser','osé','transformer','transformation','changement','changer','bascule','basculé','rupture','dire les choses','franc','franche','réalité','face'],
+  structure:['organiser','organisé','structurer','structuré','structure','planifier','plan','méthode','méthodique','cadre','cadrer','étape','étapes','feuille de route','processus','système','ordre','logique','construire','construit','bâtir','formaliser','stratégie','schéma','modèle','outil','outils','trame','séquence','prioriser','décomposer','découper','chemin','direction','étape par étape','concret','concrètement'],
+  connection:['relier','relié','connecter','connecté','lien','liens','pont','ponts','rapprocher','rassembler','unir','fédérer','réseau','relation','relations','relationnel','tisser','ensemble','collectif','collaboration','collaborer','groupe','équipe','communauté','partage','partager','réunir','réconcilier','commun'],
+  creativity:['imaginer','imaginé','inventer','innover','créer','créé','créatif','créativité','analogie','analogies','métaphore','métaphores','image','images','histoire','histoires','illustrer','trouver','trouvé','idée','idées','inspiration','inspirer','inspiré','original','originalité','improviser','improvisé','spontané','spontanément','naturel','naturellement','intuitif','instinctif','instinctivement','comparaison'],
+  protection:['protéger','espace','sécurité','sécuriser','rassurer','rassuré','rassurant','confiance','calme','calmer','apaiser','apaisé','silence','silencieux','laisser','laissé','liberté','libre','choix','choisir','pression','détente','neutre','accueillir','accueil','refuge','cocon','protecteur','gardien','veiller','disponible','safe','confort','confortable','serein','sérénité','paix','sans jugement','détaché','recul']
+};
+
+const ARCH={
+  revelateur:{
+    name:'Le Révélateur',emoji:'🔮',tag:"Tu rends visible l'invisible",
+    mech:{trigger:"Tu lis ce que les autres ne voient pas — le non-dit, les contradictions, le potentiel caché",action:"Tu reformules avec les mots de la personne pour créer un miroir — elle s'entend, elle se voit",impact:"La personne se découvre — elle voit en elle ce qu'elle ne voyait pas seule"},
+    desc:"Tu vois en l'autre ce qu'il ne voit pas lui-même. Ses capacités, ses contradictions, ses preuves oubliées. Et tu trouves les mots justes pour le lui montrer — avec SES mots, pas les tiens.",
+    closing:["Pose les questions qui font émerger ce que ton prospect ne voit pas de lui-même","Reformule ses propos pour créer le miroir : « Ce que j'entends, c'est que... »","Laisse les silences travailler — c'est dans le silence que le déclic se produit","Utilise ses propres mots, pas les tiens — c'est ce qui crée la résonance"],
+    trap:"Tu pourrais rester coincé dans le conseil — donner des solutions au lieu de laisser l'autre trouver les siennes. Ton génie n'est pas de dire quoi faire, mais de rendre visible ce qui est déjà là.",
+    w:{perception:2,communication:1.5,empathy:.5}},
+  traducteur:{
+    name:'Le Traducteur',emoji:'🗝️',tag:"Tu transformes le flou en évidence",
+    mech:{trigger:"Tu captes la complexité, le désordre, le brouillard dans lequel l'autre se perd",action:"Tu trouves l'image, l'analogie ou les mots exacts qui rendent tout limpide d'un coup",impact:"La personne comprend instantanément — « ah mais oui, c'est exactement ça »"},
+    desc:"Tu prends ce qui est confus, compliqué, noyé dans le bruit — et tu le transformes en quelque chose de clair et évident. Souvent avec une image ou une analogie qui frappe juste.",
+    closing:["Utilise des analogies tirées de la vie de ton prospect pour qu'il comprenne instantanément","Simplifie les situations confuses en UNE image claire et percutante","Quand le prospect se perd : « En fait, ce que tu me dis c'est que... »","Ton arme : l'analogie personnalisée qui résonne avec SON vécu"],
+    trap:"Tu pourrais rester coincé dans l'explication — clarifier sans fin sans provoquer l'action. Ton génie n'est pas juste de rendre clair, mais de rendre tellement ÉVIDENT que l'action devient naturelle.",
+    w:{communication:2,creativity:1.5,perception:.5}},
+  catalyseur:{
+    name:'Le Catalyseur',emoji:'⚡',tag:"Tu provoques le déclic",
+    mech:{trigger:"Tu détectes les croyances limitantes, les mensonges que l'autre se raconte, les excuses qu'il se donne",action:"Tu poses LA question qui déstabilise — avec bienveillance, tu mets l'autre face à sa propre vérité",impact:"Le masque tombe — la personne ne peut plus se mentir et décide de changer"},
+    desc:"Tu crées le moment de vérité. Ce point de bascule où la personne ne peut plus nier, plus repousser, plus se raconter d'histoires. Et elle passe à l'action.",
+    closing:["Challenge les croyances limitantes avec des questions directes mais bienveillantes","Crée le moment de vérité : « Est-ce que tu es satisfait de tes résultats ? »","Responsabilise sans culpabiliser : « Si tu continues comme ça dans 6 mois... »","Le silence après ta question est ton meilleur allié — ne le comble pas"],
+    trap:"Tu pourrais rester coincé dans la confrontation — challenger sans laisser l'espace pour intégrer. Ton génie n'est pas dans la question qui déstabilise, mais dans le moment qui suit — le silence qui transforme.",
+    w:{challenge:2,perception:1.5,communication:.5}},
+  architecte:{
+    name:"L'Architecte",emoji:'📐',tag:"Tu structures le chaos en chemin clair",
+    mech:{trigger:"Tu vois la structure là où les autres voient le désordre — les étapes manquantes, les priorités inversées",action:"Tu construis un chemin clair, concret, étape par étape — tu donnes le cadre qui rassure",impact:"La personne sait exactement quoi faire — l'incertitude disparaît, l'action devient possible"},
+    desc:"Là où les autres voient du chaos, toi tu vois un plan. Tu transformes le flou en feuille de route, l'incertitude en étapes concrètes.",
+    closing:["Donne une feuille de route claire qui rassure et structure la décision","Découpe le problème du prospect en étapes concrètes et atteignables","« Voilà exactement ce qui va se passer, étape par étape »","Ta force : enlever l'incertitude qui paralyse la décision"],
+    trap:"Tu pourrais rester coincé dans le plan — structurer parfaitement sans créer l'élan émotionnel. Ton génie n'est pas le plan en soi, c'est la clarté qui rassure et déclenche l'action.",
+    w:{structure:2,communication:1,perception:.5}},
+  connecteur:{
+    name:'Le Connecteur',emoji:'🔗',tag:"Tu crées les ponts",
+    mech:{trigger:"Tu captes ce qui est séparé mais qui devrait être relié — les besoins, les ressources, les gens",action:"Tu crées le pont — entre le problème et la solution, entre les gens, entre les idées",impact:"La personne voit le chemin entre là où elle est et là où elle veut aller"},
+    desc:"Tu relies naturellement ce qui semble séparé. Les gens entre eux, les idées entre elles, le problème à sa solution. Tu vois les liens là où d'autres voient des murs.",
+    closing:["Relie les points entre le problème du prospect et les ressources qu'il a déjà","Montre les connexions entre ce qui n'a pas marché et la solution proposée","Fais le lien entre son « pourquoi » profond et l'action concrète","Montre que le chemin existe déjà, il ne le voyait juste pas"],
+    trap:"Tu pourrais rester coincé dans le lien — connecter sans faire avancer. Ton génie n'est pas juste de relier, mais de montrer que le chemin existe déjà.",
+    w:{connection:2,empathy:1.5,creativity:.5}},
+  gardien:{
+    name:'Le Gardien',emoji:'🛡️',tag:"Tu crées l'espace de vérité",
+    mech:{trigger:"Tu sens quand quelqu'un n'est pas en sécurité pour parler — la tension, la défense, la peur du jugement",action:"Tu crées l'espace de confiance — par le silence, l'accueil, l'absence de jugement, la liberté de choix",impact:"La personne ose dire la vérité, baisser la garde — et c'est de là que vient la vraie décision"},
+    desc:"Tu as ce don de créer un espace où l'autre se sent en sécurité pour être vrai. Pas de masque, pas de performance. Et c'est dans cette sécurité que les vraies décisions se prennent.",
+    closing:["Crée un espace de confiance où le prospect ose dire ses vraies peurs","Utilise le silence stratégique : laisse la personne combler le vide avec sa vérité","Détache-toi du résultat : « Que tu viennes ou pas, c'est ta décision » — et pense-le","Les gens signent parce qu'ils se sentent LIBRES de ne pas signer"],
+    trap:"Tu pourrais rester coincé dans l'accueil — créer du confort sans jamais pousser vers la décision. Ton génie n'est pas le safe space en soi, mais ce que la personne OSE faire quand elle s'y sent en sécurité.",
+    w:{protection:2,empathy:1.5,communication:.5}}
+};
+
+// ——— STATE ———
+let cur=0, ans=new Array(16).fill(''), lastSit=-1;
+try{const s=localStorage.getItem('zdg2_ans');if(s){const p=JSON.parse(s);if(Array.isArray(p)&&p.length===16)ans=p;}}catch(e){}
+
+// ——— NAV ———
+function setCanvasScreen(id){
+  const op=neuralOpacity[id]||.3;
+  canvas.style.opacity=op;
+  const ag=document.getElementById('ambient-glow');
+  ag.style.opacity=(id==='landing'||id==='synthesis')?1:0;
+  neuralMode=(id==='synthesis')?'synthesis':'normal';
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('screen-'+id);
+  if(el)el.classList.add('active');
+  setCanvasScreen(id);
+  window.scrollTo(0,0);
+}
+
+function startQuestions(){cur=0;lastSit=-1;showScreen('questions');renderQ();}
+
+function renderQ(){
+  const q=QUESTIONS[cur], ctn=document.getElementById('question-container'), intro=document.getElementById('sit-intro-container');
+
+  if(q.isFirst&&q.situation!==lastSit){
+    lastSit=q.situation;
+    const num=q.situation===0?'✦':q.situation;
+    intro.innerHTML=`<div class="sit-intro"><div class="sit-number">${num}</div><h2>${q.sitName}</h2><p>${q.sitIntro}</p><button class="btn-text" style="margin-top:1.25rem" onclick="endIntro()">Continuer →</button></div>`;
+    intro.style.display='block';ctn.style.display='none';
+    clearTimeout(introTimer);
+    introTimer=setTimeout(endIntro,8000);
+  } else {
+    intro.style.display='none';ctn.style.display='block';
+    ctn.style.animation='none';ctn.offsetHeight;ctn.style.animation='fadeIn .4s ease';
+  }
+
+  document.getElementById('progress-fill').style.width=((cur+1)/16*100)+'%';
+  const pn=q.situation===0?'Le Miroir':q.situation===4?'Contexte pro':`Situation ${q.situation} — ${q.sitName||getSitName(q.situation)}`;
+  document.getElementById('phase-label').textContent=pn;
+  document.getElementById('q-counter').textContent=`${cur+1} / 16`;
+
+  const st=document.getElementById('dim-stepper');
+  if(q.situation>0&&q.situation<4){
+    const base=(q.situation-1)*4, pos=cur-base;
+    st.innerHTML=DIMS.map((d,i)=>`<span class="dim-step ${i===pos?'active':i<pos?'done':''}">${d}</span>`).join('');
+    st.style.display='flex';
+  } else st.style.display='none';
+
+  document.getElementById('q-dimension').textContent=q.dim;
+  document.getElementById('q-text').textContent=q.text;
+  document.getElementById('q-hint').textContent=q.hint;
+
+  const inp=document.getElementById('answer-input');
+  inp.value=ans[cur];updChar();setTimeout(()=>inp.focus(),300);
+
+  document.getElementById('relance-text').textContent=q.relance;
+  document.getElementById('relance-text').classList.remove('open');
+
+  document.getElementById('btn-prev').style.visibility=cur===0?'hidden':'visible';
+  document.getElementById('btn-next').textContent=cur===15?'Analyser mes réponses →':'Suivant →';
+}
+
+/* L'intro de chaque situation reste 8 s, ou se ferme au clic sur « Continuer » */
+let introTimer=null;
+function endIntro(){
+  clearTimeout(introTimer);
+  const intro=document.getElementById('sit-intro-container'),ctn=document.getElementById('question-container');
+  if(intro.style.display==='none')return;
+  intro.style.display='none';ctn.style.display='block';ctn.style.animation='none';ctn.offsetHeight;ctn.style.animation='fadeIn .5s ease';
+  setTimeout(()=>document.getElementById('answer-input').focus(),300);
+}
+/* Les réponses de l'élève sont affichées telles quelles, sans être interprétées comme du HTML */
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+/* Bouton de retour vers la plateforme quand le module est ouvert depuis la formation en ligne */
+function backToFormation(){if(window.opener&&!window.opener.closed){window.close();}else{location.href='./index.html';}}
+if(location.protocol.indexOf('http')===0){document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.back-formation').forEach(b=>b.style.display='inline-flex');});}
+function getSitName(s){const q=QUESTIONS.find(x=>x.situation===s&&x.sitName);return q?q.sitName:'';}
+function toggleRelance(){document.getElementById('relance-text').classList.toggle('open');}
+
+function updChar(){
+  const len=document.getElementById('answer-input').value.length,el=document.getElementById('char-info');
+  const q=QUESTIONS[cur],min=q.type==='action'?80:q.type==='mirror'?60:30;
+  if(len<min){el.textContent=`${len}/${min} car. — développe ta réponse`;el.className='char-info';}
+  else if(len<120){el.textContent=`${len} car. — continue, c'est bien`;el.className='char-info';}
+  else{el.textContent=`${len} car. ✓`;el.className='char-info good';}
+}
+document.getElementById('answer-input').addEventListener('input',function(){ans[cur]=this.value;updChar();try{localStorage.setItem('zdg2_ans',JSON.stringify(ans));}catch(e){}});
+
+function nextQ(){
+  ans[cur]=document.getElementById('answer-input').value;
+  const q=QUESTIONS[cur],txt=ans[cur].trim(),len=txt.length;
+  const lazy=/^(d[eé]j[àa]\s*r[eé]pondu|idem|pareil|voir (plus haut|avant|pr[eé]c)|cf |m[eê]me chose|comme avant|rien [àa] (dire|ajouter))/i;
+  if(lazy.test(txt)){toast('Chaque situation mérite sa propre réponse — raconte ce moment');document.getElementById('relance-text').classList.add('open');return;}
+  const minLen=q.type==='action'?80:q.type==='mirror'?60:30;
+  if(len<minLen){toast(len<10?'Écris au moins quelques mots avant de continuer':`Développe un peu plus (${len}/${minLen} caractères minimum)`);document.getElementById('relance-text').classList.add('open');return;}
+  try{localStorage.setItem('zdg2_ans',JSON.stringify(ans));}catch(e){}
+  if(cur<15){cur++;renderQ();}else runSynthesis();
+}
+function prevQ(){ans[cur]=document.getElementById('answer-input').value;if(cur>0){cur--;renderQ();}}
+
+// ——— SYNTHESIS ———
+function tokenize(t){return t.normalize('NFC').toLowerCase().replace(/[^a-zàâäéèêëïîôùûüÿçœæ\s'-]/gi,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));}
+
+// Contextual patterns — detect STYLE of intervention, not just keywords
+const CTX=[
+  // Directive / Challenge: telling, advising, confronting
+  {r:/je (lui )?ai dit (de |que |d')/gi,c:'challenge',w:2.5},
+  {r:/je (lui )?disai[st] (de |que |d')/gi,c:'challenge',w:2.5},
+  {r:/je (l'|lui )?ai pouss[eé]/gi,c:'challenge',w:2},
+  {r:/je (l'|lui )?ai orient[eé]/gi,c:'challenge',w:2},
+  {r:/dire les choses/gi,c:'challenge',w:2.5},
+  {r:/di[st](ais)? les choses/gi,c:'challenge',w:2.5},
+  {r:/trop direct/gi,c:'challenge',w:3},
+  {r:/(sans|aucune) pincette/gi,c:'challenge',w:3},
+  {r:/pas confortable/gi,c:'challenge',w:2},
+  {r:/face [àa] (sa|la)/gi,c:'challenge',w:2},
+  {r:/en lui disant/gi,c:'challenge',w:2},
+  {r:/pour (lui |le |la )?(faire |laisser )?(comprendre|réagir|voir|réaliser)/gi,c:'challenge',w:2},
+  {r:/responsabilis/gi,c:'challenge',w:2},
+  {r:/conscience|conscientis/gi,c:'challenge',w:1.5},
+  {r:/secoué|bousculé|confronté|provoqué/gi,c:'challenge',w:2},
+  // Mirror / Révélateur: reflecting, reformulating with THEIR words
+  {r:/reformul/gi,c:'communication',w:2.5},
+  {r:/avec (ses|leurs) (propres )?mots/gi,c:'communication',w:3},
+  {r:/ses propres mots/gi,c:'communication',w:3},
+  {r:/ce que (j'entends|je comprends)/gi,c:'perception',w:2.5},
+  {r:/miroir/gi,c:'perception',w:3},
+  {r:/renvoy[eé]/gi,c:'perception',w:2},
+  {r:/elle s'(est )?(vue|entendue|reconnue)/gi,c:'perception',w:2.5},
+  {r:/il s'(est )?(vu|entendu|reconnu)/gi,c:'perception',w:2.5},
+  // Protection: creating safe space, validating
+  {r:/laiss[eé] (un )?silence/gi,c:'protection',w:2.5},
+  {r:/sans (le |la )?juger/gi,c:'protection',w:2.5},
+  {r:/sans jugement/gi,c:'protection',w:2.5},
+  {r:/rassur[eé]/gi,c:'protection',w:2},
+  {r:/en sécurité/gi,c:'protection',w:2},
+  // Empathy-first: validate then act
+  {r:/c'(est|étai[st]) normal/gi,c:'empathy',w:2},
+  {r:/sentiment (est |étai[st] )?(humain|normal)/gi,c:'empathy',w:2},
+  {r:/(d'abord|avant tout|pour commencer).{0,30}(rassur|écout|valid|compris)/gi,c:'empathy',w:2.5},
+  {r:/pas (l')?enfoncer/gi,c:'empathy',w:2},
+  {r:/ne pas.{0,20}rajouter une couche/gi,c:'empathy',w:2},
+  // Structure: organizing, planning
+  {r:/étape par étape/gi,c:'structure',w:3},
+  {r:/feuille de route/gi,c:'structure',w:3},
+  {r:/j'ai (organisé|structuré|planifié)/gi,c:'structure',w:2.5}
+];
+
+function scoreCats(){
+  const sc={};Object.keys(CATS).forEach(c=>sc[c]=0);
+  const tw={context:.6,trigger:1.4,action:1.3,impact:.8,mirror:1.6};
+  // Pass 1: keyword scoring
+  ans.forEach((a,i)=>{
+    if(!a.trim())return;
+    const q=QUESTIONS[i],w=tw[q.type]||1,toks=tokenize(a),low=a.toLowerCase();
+    toks.forEach(tok=>{Object.entries(CATS).forEach(([c,kws])=>{if(kws.some(k=>tok.includes(k)||k.includes(tok)))sc[c]+=w;});});
+    Object.entries(CATS).forEach(([c,kws])=>{kws.filter(k=>k.includes(' ')).forEach(k=>{if(low.includes(k))sc[c]+=w*2;});});
+  });
+  // Pass 2: cross-situation recurring themes
+  const stk={1:new Set(),2:new Set(),3:new Set()};
+  ans.forEach((a,i)=>{const s=QUESTIONS[i].situation;if(s>0&&s<4)tokenize(a).forEach(t=>stk[s].add(t));});
+  Object.entries(CATS).forEach(([c,kws])=>{
+    kws.forEach(kw=>{let h=0;[1,2,3].forEach(s=>{for(const t of stk[s])if(t.includes(kw)||kw.includes(t)){h++;break;}});if(h>=2)sc[c]+=h*2;});
+  });
+  // Pass 3: contextual pattern scoring — detects STYLE of intervention
+  ans.forEach((a,i)=>{
+    if(!a.trim())return;
+    const q=QUESTIONS[i],w=tw[q.type]||1;
+    CTX.forEach(p=>{const m=a.match(p.r);if(m)sc[p.c]+=p.w*w*m.length;});
+  });
+  return sc;
+}
+
+function pickArch(sc){
+  const as={};Object.entries(ARCH).forEach(([id,a])=>{let s=0;Object.entries(a.w).forEach(([c,w])=>{s+=(sc[c]||0)*w;});as[id]=s;});
+  const sorted=Object.entries(as).sort((a,b)=>b[1]-a[1]);
+  return{primary:sorted[0][0],secondary:sorted[1][0],scores:as,clarity:sorted[0][1]>0?(sorted[0][1]-sorted[1][1])/sorted[0][1]:0,top:sorted[0][1]};
+}
+
+function extractPhrases(c1,c2){
+  const kw=[...(CATS[c1]||[]),...(CATS[c2]||[])],ph=[];
+  ans.forEach((a,i)=>{
+    const q=QUESTIONS[i],boost=q.type==='action'?1.5:q.type==='mirror'?1.8:q.type==='trigger'?1.2:.5;
+    a.split(/[.!?…]+/).map(s=>s.trim()).filter(s=>s.length>20).forEach(s=>{
+      const low=s.toLowerCase();let sc=0;kw.forEach(k=>{if(low.includes(k))sc++;});sc*=boost;
+      if(sc>0)ph.push({text:s,score:sc,i});
+    });
+  });
+  ph.sort((a,b)=>b.score-a.score);
+  const sel=[],used=new Set();
+  for(const p of ph){if(sel.length>=3)break;if(!used.has(p.i)||sel.length<2){sel.push(p);used.add(p.i);}}
+  return sel;
+}
+
+function detectEvolution(){
+  const sit3action=ans[10]||'',sit3impact=ans[11]||'';
+  const sit1action=ans[2]||'',sit2action=ans[6]||'';
+  const raw=/pas (aidé|marché|fonctionné|abouti|servi)|trop direct|trop dans (le |la |l')|trop frontal|trop brutal|arrogant|maladroit|jugement|juger|agressif|brusque|n'a pas (vraiment |forcément )?(aidé|marché|changé)|erreur|échoué/i;
+  const mature=/(d'abord|avant tout|commencé par).{0,40}(rassur|écout|valid|compris|accueill|normal|humain)|rassur[eé]|c'(est|étai[st]) normal|sentiment.{0,15}humain|pas (l')?enfoncer|ne pas.{0,20}rajouter/i;
+  const hasRaw=raw.test(sit3action)||raw.test(sit3impact);
+  const hasMature=mature.test(sit1action)||mature.test(sit2action);
+  if(hasRaw&&hasMature)return'both';
+  if(hasRaw)return'raw';
+  return null;
+}
+
+function confidence(top){
+  const tc=ans.reduce((s,a)=>s+a.length,0);
+  if(tc>2500&&top>18)return{lv:'high',lb:'Analyse haute confiance',cl:'confidence-high'};
+  if(tc>1000&&top>10)return{lv:'mid',lb:'Analyse fiable',cl:'confidence-mid'};
+  return{lv:'low',lb:"Analyse indicative — utilise « Aller plus loin » pour approfondir",cl:'confidence-low'};
+}
+
+function runSynthesis(){
+  showScreen('synthesis');
+  const steps=['Lecture de tes 3 situations...','Analyse des déclencheurs communs...','Comparaison de tes modes d\'action...','Croisement des impacts...','Recherche du fil rouge...','Construction de ton mécanisme...'];
+  const ctn=document.getElementById('synthesis-steps');
+  ctn.innerHTML=steps.map(s=>`<div class="synthesis-step">${s}</div>`).join('');
+  const els=ctn.querySelectorAll('.synthesis-step');
+  let i=0;
+  const iv=setInterval(()=>{if(i>0)els[i-1].classList.add('done');if(i<els.length){els[i].classList.add('visible');i++;}else{clearInterval(iv);setTimeout(()=>{triggerBurst();setTimeout(displayResult,400);},500);}},700);
+}
+
+function displayResult(){
+  const sc=scoreCats(),res=pickArch(sc),a=ARCH[res.primary],sec=ARCH[res.secondary];
+  const aCats=Object.keys(a.w).sort((x,y)=>a.w[y]-a.w[x]);
+  const ph=extractPhrases(aCats[0],aCats[1]),conf=confidence(res.top);
+
+  document.getElementById('r-emoji').textContent=a.emoji;
+  document.getElementById('r-name').textContent=a.name;
+  document.getElementById('r-tagline').textContent=a.tag;
+
+  let h=`<div class="confidence-badge ${conf.cl}">${conf.lb}</div>`;
+
+  h+=`<div class="result-section"><h3>Ton mécanisme en 3 temps</h3><div class="mechanism-flow">
+    <div class="mechanism-step"><span class="step-num">1</span><span class="step-text">${a.mech.trigger}</span></div>
+    <div class="mechanism-step"><span class="step-num">2</span><span class="step-text">${a.mech.action}</span></div>
+    <div class="mechanism-step"><span class="step-num">3</span><span class="step-text">${a.mech.impact}</span></div>
+  </div></div>`;
+
+  h+=`<div class="result-section"><h3>Ce que tu fais mieux que personne</h3><p>${a.desc}</p></div>`;
+
+  if(ph.length>0){h+=`<div class="result-section"><h3>Dans tes mots</h3>`;ph.forEach(p=>{h+=`<div class="result-quote">"${esc(p.text)}"</div>`;});h+=`</div>`;}
+
+  const mir=ans[13];
+  if(mir&&mir.length>30){
+    h+=`<div class="result-section"><h3>Ta formulation</h3><div class="result-quote" style="border-left-color:var(--or);font-size:1rem">"${esc(mir.trim())}"</div></div>`;
+  }
+
+  h+=`<div class="result-section"><h3>En closing, ta zone de génie c'est...</h3><ul class="result-tips">`;
+  a.closing.forEach(t=>{h+=`<li>${t}</li>`;});h+=`</ul></div>`;
+
+  h+=`<div class="trap-box"><h3>⚠️ Le piège de l'Excellence</h3><p>${a.trap}</p></div>`;
+
+  const evo=detectEvolution();
+  if(evo){
+    h+=`<div class="evolution-box"><h3>🔄 Ton évolution</h3>`;
+    if(evo==='both'){
+      h+=`<p><strong>Version brute (avant 16 ans) :</strong> Tu faisais déjà ce que tu fais aujourd'hui — mais sans filtre. Ta situation 3 le montre : le mécanisme était là, mais trop direct, trop frontal.</p>`;
+      h+=`<p><strong>Version mature (aujourd'hui) :</strong> Tu as appris à poser un coussin émotionnel AVANT d'intervenir. Tu rassures d'abord, tu confrontes ensuite. C'est exactement ça, ton génie — pas juste le message, mais le TIMING du message.</p>`;
+    } else {
+      h+=`<p>Ta situation 3 montre ton mécanisme à l'état brut — avant que tu apprennes à le doser. Ce que tu fais aujourd'hui est le même réflexe, mais calibré. C'est la preuve que ce mécanisme est profond — il était là bien avant que tu saches quoi en faire.</p>`;
+    }
+    h+=`</div>`;
+  }
+
+  h+=`<div class="result-section" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--ivoire-15)">
+    <p style="font-size:.85rem;color:var(--ivoire-40)">Profil secondaire : <strong style="color:var(--ivoire-70)">${sec.name}</strong> — ${sec.tag}. Explore-le avec « Aller plus loin ».</p></div>`;
+
+  document.getElementById('result-card').innerHTML=h;
+  genPrompt(a,sec);
+  showScreen('result');
+
+  // Stagger reveal
+  setTimeout(()=>document.getElementById('result-header').classList.add('revealed'),100);
+  setTimeout(()=>document.getElementById('result-card').classList.add('revealed'),300);
+  setTimeout(()=>document.getElementById('result-actions').classList.add('revealed'),600);
+}
+
+// ——— PROMPT ———
+function genPrompt(pri,sec){
+  const sn=['Récente','Autre contexte','Avant 16 ans'],dn=['Contexte','Déclencheur','Action','Impact'];
+  let p=`Tu es un coach expert en zone de génie, formé au MO2I (Mode Opératoire Identitaire et Itératif de Joël Guillon) et aux travaux de Gay Hendricks (The Big Leap / The Genius Zone).\n\nJe viens de compléter un exercice de découverte de ma Zone de Génie basé sur 3 situations vécues, décomposées en 4 dimensions (contexte, déclencheur, action, impact).\n\n`;
+  for(let s=0;s<3;s++){
+    p+=`--- SITUATION ${s+1} : ${sn[s].toUpperCase()} ---\n`;
+    for(let d=0;d<4;d++){p+=`${dn[d]} : ${ans[s*4+d]}\n\n`;}
+  }
+  p+=`--- LE FIL ROUGE ---\nCe qui revient dans mes 3 histoires : ${ans[12]}\n\nMa formulation personnelle : ${ans[13]}\n\n`;
+  p+=`--- MON CONTEXTE PROFESSIONNEL ---\nMon activité : ${ans[14]}\n\nMoment où j'ai fait la différence au travail : ${ans[15]}\n\n`;
+  p+=`--- ANALYSE PRÉLIMINAIRE ---\nProfil principal : ${pri.name} — ${pri.tag}\nProfil secondaire : ${sec.name} — ${sec.tag}\nMécanisme détecté : ${pri.mech.trigger} → ${pri.mech.action} → ${pri.mech.impact}\n\nEn t'appuyant sur mes 3 situations CONCRÈTES, mon contexte professionnel, et mes propres mots :\n\n1. Affine la formulation de ma Zone de Génie en UNE PHRASE percutante qui utilise MES mots\n2. Identifie mon mécanisme inconscient (MO2I) en détail : déclencheur, collecte d'info, analyse, émergence de la solution — basé sur les patterns concrets de mes 3 situations\n3. Distingue clairement ma Zone d'Excellence (le piège) de ma Zone de Génie — avec des exemples tirés de MES réponses\n4. En t'appuyant sur MON CONTEXTE PROFESSIONNEL, donne-moi 3 applications CONCRÈTES et personnalisées de ma zone de génie dans mon travail : des phrases, des questions, des postures adaptées à CE QUE JE FAIS\n5. Identifie mon Upper Limit Problem (Gay Hendricks) — le plafond inconscient qui risque de me freiner, avec un signe concret à surveiller\n\nSois direct, concret, et utilise mes propres mots.`;
+  document.getElementById('prompt-output').value=p;
+}
+
+// ——— UTILS ———
+function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500);}
+
+function copyResult(){
+  const n=document.getElementById('r-name').textContent,tg=document.getElementById('r-tagline').textContent;
+  let t=`🎯 MA ZONE DE GÉNIE\n\n${n} — ${tg}\n\n`;
+  document.getElementById('result-card').querySelectorAll('.result-section').forEach(s=>{
+    const h=s.querySelector('h3');if(h)t+=`--- ${h.textContent.toUpperCase()} ---\n`;
+    s.querySelectorAll('.mechanism-step').forEach(m=>{t+=m.querySelector('.step-text').textContent+'\n';});
+    s.querySelectorAll('p').forEach(p=>t+=p.textContent+'\n');
+    s.querySelectorAll('.result-quote').forEach(q=>t+=`  ${q.textContent}\n`);
+    s.querySelectorAll('li').forEach(l=>t+=`→ ${l.textContent}\n`);t+='\n';
+  });
+  const trap=document.getElementById('result-card').querySelector('.trap-box');
+  if(trap)t+='--- LE PIÈGE ---\n'+trap.querySelector('p').textContent+'\n';
+  try{navigator.clipboard.writeText(t).then(()=>toast('Profil copié ✓'));}
+  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Profil copié ✓');}catch(e2){toast('Copie manuelle nécessaire');}document.body.removeChild(ta);}
+}
+
+function copyPrompt(){
+  const t=document.getElementById('prompt-output').value;
+  try{navigator.clipboard.writeText(t).then(()=>toast('Prompt copié ✓'));}
+  catch(e){document.getElementById('prompt-output').select();try{document.execCommand('copy');toast('Prompt copié ✓');}catch(e2){toast('Copie manuelle nécessaire');}}
+}
+
+function restart(){
+  ans=new Array(16).fill('');cur=0;lastSit=-1;
+  try{localStorage.removeItem('zdg2_ans');}catch(e){}
+  document.getElementById('result-header').classList.remove('revealed');
+  document.getElementById('result-card').classList.remove('revealed');
+  document.getElementById('result-actions').classList.remove('revealed');
+  showScreen('landing');
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey&&document.getElementById('screen-questions').classList.contains('active'))nextQ();});
+
+// Init canvas opacity for landing
+setCanvasScreen('landing');
+</script>
+</body>
+</html>
